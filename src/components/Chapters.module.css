@@ -1,0 +1,240 @@
+.chapters {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.section {
+  padding: calc(80 * var(--u)) 0;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  max-width: calc(1440 * var(--u));
+}
+
+.eyebrow {
+  display: block;
+  font-size: var(--small-size);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: var(--small-leading);
+  color: var(--grey);
+  text-transform: uppercase;
+  margin-bottom: calc(16 * var(--u));
+}
+
+.chapterTitle {
+  font-size: var(--chapter-title-size);
+  font-weight: 400;
+  letter-spacing: var(--display-tracking);
+  line-height: var(--chapter-title-leading);
+  color: var(--ink);
+  margin: 0 0 calc(24 * var(--u));
+}
+
+.chapterBody {
+  font-size: var(--body-size);
+  font-weight: 400;
+  letter-spacing: var(--body-tracking);
+  line-height: var(--body-leading);
+  color: var(--ink);
+  max-width: calc(500 * var(--u));
+}
+
+/* Pool */
+.poolLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(60 * var(--u));
+  align-items: center;
+}
+
+.poolText {
+  display: flex;
+  flex-direction: column;
+}
+
+.poolImgWrap {
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+  aspect-ratio: 16 / 10;
+}
+
+.poolImg {
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  display: block;
+}
+
+/* Rooms */
+.roomsRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  margin-top: calc(32 * var(--u));
+}
+
+.roomScroller {
+  display: flex;
+  gap: calc(24 * var(--u));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  outline: none;
+  scrollbar-width: none;
+}
+.roomScroller::-webkit-scrollbar { display: none; }
+
+.roomCard {
+  flex: 0 0 calc(380 * var(--u));
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+
+.roomImg {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+  display: block;
+}
+
+.scrollBtn {
+  flex-shrink: 0;
+  width: var(--button-height);
+  height: var(--button-height);
+  border-radius: 50%;
+  background: var(--glass-on-white);
+  font-size: calc(18 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: opacity var(--hover-duration);
+  border: none;
+}
+.scrollBtn:hover { opacity: 0.6; }
+
+.caption {
+  font-size: var(--small-size);
+  font-weight: 400;
+  letter-spacing: var(--small-tracking);
+  color: var(--grey);
+  display: block;
+}
+
+/* Shared spaces */
+.spacesGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: calc(20 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+
+.spaceItem {
+  grid-column: span var(--col-span, 4);
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+
+.spaceImg {
+  width: 100%;
+  height: calc(360 * var(--u));
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+  display: block;
+}
+
+/* Outdoors */
+.outdoorPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(20 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+
+.outdoorCard {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+
+.outdoorImg {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+  display: block;
+}
+
+.outdoorWide {
+  margin-top: calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+
+.outdoorWideImg {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1280 / 620;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+  display: block;
+}
+
+/* Mobile */
+@media (max-width: 1023px) {
+  .poolLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .poolImgWrap {
+    aspect-ratio: 4 / 5;
+  }
+
+  .spacesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .spaceItem {
+    grid-column: span 1;
+  }
+
+  .outdoorPair {
+    grid-template-columns: 1fr;
+  }
+
+  .roomCard {
+    flex: 0 0 calc(280 * var(--u));
+  }
+
+  .container {
+    padding: 0 var(--edge);
+  }
+}
+
+@media (max-width: 599px) {
+  .roomsRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px 48px;
+  }
+
+  .roomScroller {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .roomCard { flex-basis: min(78%, 300px); }
+  .scrollBtn { grid-row: 2; width: 48px; height: 48px; }
+  .scrollBtn:first-child { grid-column: 2; }
+  .scrollBtn:last-child { grid-column: 3; }
+}

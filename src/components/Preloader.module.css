@@ -1,0 +1,49 @@
+.preloader {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-ready);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--brand-glow);
+  pointer-events: none;
+}
+
+.logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(145vw, 820px);
+  max-width: none;
+  height: auto;
+  animation: logo-reveal 900ms var(--theme-ease) both;
+}
+
+.counter {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: max(11%, 3rem);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.18em;
+}
+
+.counter::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  margin: 0 auto 0.75rem;
+  background: var(--gold-gradient);
+}
+
+@keyframes logo-reveal {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none; }
+}

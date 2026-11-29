@@ -1,0 +1,20 @@
+{
+  "villa": "Nature’s Trail Stays",
+  "type": "5 BHK villa stay",
+  "source": "nature trilll 5bhk.pdf (13 pages, one photo per page)",
+  "photos": [
+    { "file": "photo-01.jpg", "w": 1207, "h": 1600, "caption": "Entrance courtyard", "chapter": "outdoors", "note": "Hero photo. Green and white villa, palms, paved courtyard. Use object-position 50% 52% on desktop." },
+    { "file": "photo-02.jpg", "w": 1207, "h": 1600, "caption": "Garden path", "chapter": "outdoors" },
+    { "file": "photo-03.jpg", "w": 1207, "h": 1600, "caption": "Living room", "chapter": "spaces" },
+    { "file": "photo-04.jpg", "w": 1200, "h": 1600, "caption": "Dining and kitchen", "chapter": "spaces" },
+    { "file": "photo-05.jpg", "w": 1207, "h": 1600, "caption": "Bedroom with air conditioning", "chapter": "rooms" },
+    { "file": "photo-06.jpg", "w": 1280, "h": 620,  "caption": "Sunset over the water", "chapter": "outdoors", "note": "Landscape and low resolution. Never use full-bleed on desktop; show it as a wide strip or inside a card." },
+    { "file": "photo-07.jpg", "w": 1086, "h": 1448, "caption": "Staircase and dining area", "chapter": "spaces" },
+    { "file": "photo-08.jpg", "w": 960,  "h": 1280, "caption": "Indoor pool", "chapter": "pool", "note": "Floating card on the second screen and the pool chapter." },
+    { "file": "photo-09.jpg", "w": 1200, "h": 1600, "caption": "Table setting", "chapter": "spaces" },
+    { "file": "photo-10.jpg", "w": 1207, "h": 1600, "caption": "Library corner", "chapter": "spaces" },
+    { "file": "photo-11.jpg", "w": 1207, "h": 1600, "caption": "Bunk room with games", "chapter": "rooms" },
+    { "file": "photo-12.jpg", "w": 1207, "h": 1600, "caption": "Bedroom with desk", "chapter": "rooms" },
+    { "file": "photo-13.jpg", "w": 1207, "h": 1600, "caption": "Bedroom with study corner", "chapter": "rooms" }
+  ]
+}

@@ -1,0 +1,13 @@
+.main {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.heroLayer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hero);
+  pointer-events: none;
+}

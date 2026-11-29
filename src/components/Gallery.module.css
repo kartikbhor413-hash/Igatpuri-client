@@ -1,0 +1,193 @@
+.gallery {
+  background: var(--white);
+  padding: calc(80 * var(--u)) 0;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  max-width: calc(1440 * var(--u));
+}
+
+.header {
+  margin-bottom: calc(40 * var(--u));
+}
+
+.eyebrow {
+  display: block;
+  font-size: var(--small-size);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  text-transform: uppercase;
+  margin-bottom: calc(16 * var(--u));
+}
+
+.title {
+  font-size: var(--chapter-title-size);
+  font-weight: 400;
+  letter-spacing: var(--display-tracking);
+  line-height: var(--chapter-title-leading);
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Masonry using CSS columns */
+.masonry {
+  columns: 3;
+  column-gap: calc(16 * var(--u));
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: calc(16 * var(--u));
+  border-radius: calc(16 * var(--u));
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity var(--hover-duration);
+}
+.thumb:hover { opacity: 0.85; }
+.thumb:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.thumbImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: calc(16 * var(--u));
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  background: var(--lightbox-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(24 * var(--u));
+  padding: calc(60 * var(--u)) calc(20 * var(--u));
+}
+
+.lbBtn {
+  flex-shrink: 0;
+  width: var(--button-height);
+  height: var(--button-height);
+  border-radius: 50%;
+  background: var(--glass-on-white);
+  border: none;
+  font-size: calc(18 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: opacity var(--hover-duration);
+}
+.lbBtn:hover { opacity: 0.6; }
+.lbBtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.lbClose {
+  position: absolute;
+  top: calc(20 * var(--u));
+  right: calc(20 * var(--u));
+}
+
+.lbPrev {
+  position: absolute;
+  left: calc(20 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lbNext {
+  position: absolute;
+  right: calc(20 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lbImgWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.lbImg {
+  max-width: min(calc(100vw - 160px), calc(900 * var(--u)));
+  max-height: calc(100vh - 160px);
+  object-fit: contain;
+  border-radius: calc(16 * var(--u));
+  display: block;
+}
+
+.lbCaption {
+  font-size: var(--small-size);
+  color: var(--grey);
+  display: flex;
+  gap: calc(8 * var(--u));
+  align-items: center;
+}
+
+.lbCounter {
+  font-size: var(--small-size);
+  color: var(--grey);
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .masonry { columns: 2; }
+}
+
+@media (max-width: 599px) {
+  .masonry {
+    columns: 2;
+    column-gap: calc(8 * var(--u));
+  }
+  .container { padding: 0 var(--edge); }
+  .lbImg {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 120px);
+  }
+}
+
+@media (max-width: 599px) {
+  .lightbox {
+    padding: calc(64px + env(safe-area-inset-top, 0px)) var(--edge)
+      calc(82px + env(safe-area-inset-bottom, 0px));
+    touch-action: pinch-zoom;
+  }
+
+  .lbBtn { width: 48px; height: 48px; }
+  .lbClose {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: calc(var(--edge) + env(safe-area-inset-right, 0px));
+  }
+
+  .lbPrev, .lbNext {
+    top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+  }
+
+  .lbPrev { left: calc(50% - 58px); }
+  .lbNext { right: calc(50% - 58px); }
+
+  .lbImg {
+    max-width: calc(100vw - 2 * var(--edge));
+    max-height: calc(100dvh - 196px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+
+  .lbCaption { flex-wrap: wrap; justify-content: center; text-align: center; }
+}

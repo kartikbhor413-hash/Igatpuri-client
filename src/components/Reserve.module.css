@@ -1,0 +1,91 @@
+.page {
+  min-height: 100svh;
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+  background: #f6f1e8;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(5px, env(safe-area-inset-top)) max(16px, var(--edge));
+  background: var(--night);
+  color: var(--ivory);
+}
+
+.header img { width: 145px; height: auto; }
+.back { padding-block: 14px; font-size: 0.875rem; }
+
+.content {
+  display: grid;
+  gap: 15px;
+  width: min(100% - 28px, 520px);
+  margin: 0 auto;
+}
+
+.intro { text-align: center; padding-block: 22px 8px; }
+.intro h1 { font: 400 clamp(2.6rem, 8vw, 4rem)/1 var(--font-display); margin-top: 8px; }
+.intro em { color: #475739; }
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #765023;
+}
+
+.panel {
+  background: #fffcf8;
+  border: 1px solid #e2d9ca;
+  border-radius: 6px;
+  padding: clamp(13px, 3vw, 22px);
+}
+
+.panel:first-of-type > h2 { text-align: center; }
+
+.monthBar, .guests, .dates {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.monthBar { margin-block: 10px; font-weight: 500; }
+.controls { display: flex; gap: 6px; }
+.controls button {
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid #e2d9ca;
+  border-radius: 4px;
+  color: #475739;
+  font-size: 1.35rem;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+}
+
+.weekday { font-size: 0.75rem; padding-block: 7px; color: var(--grey); }
+.day { min-height: 42px; border-radius: 50%; font-size: 0.9rem; }
+.day[data-in-range] { background: #e8ebdf; border-radius: 4px; }
+.day[aria-pressed="true"] { background: #475739; color: white; font-weight: 500; }
+.day:disabled, .controls button:disabled, .copy:disabled { opacity: 0.44; cursor: default; }
+
+.hint { margin-top: 8px; color: var(--grey); font-size: 0.83rem; line-height: 1.45; }
+.dates { align-items: flex-start; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2d9ca; font-size: 0.82rem; }
+.dates strong { display: block; margin-top: 4px; font-weight: 500; }
+.guests p { margin-top: 6px; font-size: 1.125rem; }
+.summary { background: #eaede2; }
+.summary h2 { margin-bottom: 8px; }
+.copy {
+  min-height: 48px;
+  border-radius: 4px;
+  background: var(--gold-gradient);
+  color: var(--ink);
+  font-weight: 500;
+}
+.request { width: 100%; min-height: 105px; padding: 10px; font: inherit; }
+.page :focus-visible { outline: 2px solid #475739; outline-offset: 2px; }

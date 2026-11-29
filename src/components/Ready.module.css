@@ -1,0 +1,254 @@
+.ready {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-ready);
+  background: var(--ivory);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+/* Wordmark */
+.wordmarkWrap {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  top: calc(406 * var(--u));
+  width: calc(100% - 2 * var(--edge));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.wordmark {
+  display: block;
+  font-weight: 500;
+  font-size: calc(330 * var(--u) * 0.93);
+  line-height: 1;
+  letter-spacing: var(--display-tracking);
+  color: var(--plum);
+  opacity: 0.1;
+  white-space: nowrap;
+}
+
+/* Floating card */
+.cardBox {
+  position: absolute;
+  left: 50%;
+  top: calc(380 * var(--u));
+  transform: translate(-50%, -50%);
+  width: calc(480 * var(--u));
+  height: calc(640 * var(--u));
+  perspective: 1200px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.floatWrap {
+  width: 100%;
+  height: 100%;
+}
+
+.poolImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: var(--card-shadow);
+  display: block;
+  will-change: transform;
+}
+
+/* Headlines */
+.headlines {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  font-size: var(--display-size);
+  font-weight: 400;
+  letter-spacing: var(--display-tracking);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.gather {
+  position: absolute;
+  left: var(--edge);
+  /* baseline at 232 — position top so cap-bottom lands on 232 */
+  top: calc(232 * var(--u) - var(--cap) * var(--display-size));
+  display: block;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.unwind {
+  position: absolute;
+  right: var(--edge);
+  /* baseline at 644 */
+  top: calc(644 * var(--u) - var(--cap) * var(--display-size));
+  display: block;
+  white-space: nowrap;
+  z-index: 2;
+  opacity: 0;
+  text-align: right;
+}
+
+/* Photos pill */
+.photosPill {
+  position: absolute;
+  right: var(--edge);
+  top: calc(150 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  height: var(--pill-height);
+  padding: 0 calc(12 * var(--u)) 0 calc(8 * var(--u));
+  border-radius: var(--radius-pill);
+  background: var(--plum);
+  border: none;
+  color: var(--white);
+  font-size: var(--ui-size);
+  font-weight: 300;
+  letter-spacing: var(--ui-tracking);
+  z-index: 2;
+  opacity: 0;
+  transition: transform var(--hover-duration);
+}
+.photosPill:hover { transform: scale(1.03); }
+
+/* Body text */
+.text {
+  position: absolute;
+  left: var(--edge);
+  /* last baseline at 773 → 3 lines body, bottom of last cap at 773 */
+  top: calc(773 * var(--u) - 3 * var(--body-leading));
+  width: calc(453 * var(--u));
+  font-size: var(--body-size);
+  font-weight: 400;
+  letter-spacing: var(--body-tracking);
+  line-height: var(--body-leading);
+  color: var(--ink);
+  z-index: 2;
+  opacity: 0;
+}
+
+/* Dark button */
+.darkBtn {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--bottom);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--button-height);
+  padding: 0 calc(18 * var(--u));
+  border-radius: var(--radius-pill);
+  background: var(--ink-button);
+  color: var(--white);
+  font-size: var(--small-size);
+  font-weight: 400;
+  letter-spacing: var(--small-tracking);
+  border: none;
+  z-index: 2;
+  opacity: 0;
+  transition: transform var(--hover-duration);
+}
+.darkBtn:hover { transform: scale(1.03); }
+
+/* Scroll hint */
+.scrollHint {
+  position: absolute;
+  right: var(--edge);
+  /* baseline at 860 */
+  top: calc(860 * var(--u) - var(--cap) * var(--body-size));
+  font-size: var(--body-size);
+  font-weight: 400;
+  letter-spacing: var(--body-tracking);
+  line-height: 1;
+  color: var(--grey);
+  opacity: 0;
+}
+
+/* Mobile */
+@media (max-width: 1023px) {
+  .wordmarkWrap {
+    top: calc(400 * var(--u));
+  }
+
+  .cardBox {
+    top: calc(400 * var(--u));
+    width: calc(300 * var(--u));
+    height: calc(400 * var(--u));
+  }
+
+  .gather {
+    top: calc(167 * var(--u) - var(--cap) * var(--display-size));
+  }
+
+  .unwind {
+    bottom: calc(116 * var(--u) + 2 * var(--body-leading) + var(--cap) * var(--body-size) + calc(44 * var(--u)));
+    top: auto;
+    text-align: right;
+  }
+
+  .photosPill {
+    top: calc(190 * var(--u));
+  }
+
+  .text {
+    left: var(--edge);
+    right: var(--edge);
+    width: auto;
+    max-width: calc(375 * var(--u));
+    bottom: calc(116 * var(--u));
+    top: auto;
+  }
+
+  .darkBtn {
+    left: var(--edge);
+    right: var(--edge);
+  }
+
+  .scrollHint {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .cardBox {
+    top: 46%;
+    width: min(68vw, 37svh, 310px);
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .wordmarkWrap { top: 46%; }
+
+  .headlines {
+    font-size: clamp(1.75rem, 8.2vw, 2.75rem);
+  }
+
+  .gather { top: calc(84px + env(safe-area-inset-top, 0px)); }
+  .unwind { bottom: calc(166px + env(safe-area-inset-bottom, 0px)); }
+
+  .photosPill {
+    top: calc(126px + env(safe-area-inset-top, 0px));
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
+
+  .text {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    max-width: 28rem;
+  }
+
+  .darkBtn {
+    min-height: 48px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}

@@ -1,0 +1,116 @@
+:root {
+  /* Scale: desktop designed at 1440 x 900 (min viewport 1440 x 760) */
+  --u: min(100vw / 1440, 100svh / 760);
+
+  /* Colours */
+  --white: #ffffff;
+  --ink: #24192b;
+  --ink-button: #291536;
+  --grey: #645969;
+  --plum: #5e367e;
+  --gold: #ebc77b;
+  --ivory: #faf6ef;
+  --night: #080410;
+  --gold-gradient: linear-gradient(120deg, #f6dea4, #d9aa59);
+  --brand-glow: radial-gradient(ellipse at center, #261035, var(--night) 72%);
+  --focus: #8b55b3;
+  --glass: rgba(168, 168, 168, 0.2);
+  --glass-edge: rgba(255, 255, 255, 0.2);
+  --glass-shine: rgba(255, 255, 255, 0.25);
+  --glass-on-white: rgba(21, 21, 21, 0.06);
+  --cursor-fill: rgba(255, 255, 255, 0.2);
+  --cursor-edge: rgba(255, 255, 255, 0.6);
+  --lightbox-bg: rgba(255, 255, 255, 0.96);
+  --drawer-scrim: rgba(21, 21, 21, 0.42);
+  --sky-scrim: rgba(0, 0, 0, 0.12);
+  --courtyard-scrim: linear-gradient(to bottom, var(--sky-scrim), transparent 34%);
+  --frame-sub: rgba(255, 255, 255, 0.6);
+  --card-shadow: 0 30px 80px rgba(21, 21, 21, 0.18);
+
+  /* Typography */
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: "Geist", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --fit-display: 0.93;
+  --fit: 0.915;
+  --cap: 0.71;
+
+  --display-size: calc(96 * var(--u) * var(--fit-display));
+  --display-leading: calc(91.5 * var(--u));
+  --display-tracking: -0.02em;
+
+  --chapter-title-size: calc(64 * var(--u) * var(--fit-display));
+  --chapter-title-leading: calc(61 * var(--u));
+
+  --body-size: calc(20 * var(--u) * var(--fit));
+  --body-leading: calc(23 * var(--u));
+  --body-tracking: -0.01em;
+
+  --small-size: calc(16 * var(--u) * var(--fit));
+  --small-leading: 1.2;
+  --small-tracking: -0.01em;
+  --small-strong-tracking: -0.02em;
+
+  --nav-size: calc(14 * var(--u) * var(--fit));
+  --nav-leading: 1.2;
+  --nav-tracking: -0.02em;
+
+  --ui-size: calc(16 * var(--u) * var(--fit));
+  --ui-leading: 1.2;
+  --ui-tracking: -0.01em;
+
+  --counter-size: calc(28 * var(--u) * var(--fit));
+  --logo-size: calc(18 * var(--u) * var(--fit));
+  --wordmark-size: calc(330 * var(--u) * var(--fit-display));
+  --glass-text-size: calc(34px * var(--k, 1) * var(--fit));
+
+  /* Spacing & Shape */
+  --edge: calc(20 * var(--u));
+  --bottom: calc(40 * var(--u));
+  --container-pad: calc(80 * var(--u));
+  --radius-pill: 100px;
+  --radius-photo: calc(28 * var(--u));
+  --radius-badge: 2px;
+  --pill-height: calc(39 * var(--u));
+  --button-height: calc(47 * var(--u));
+
+  /* Motion & Stacking */
+  --theme-duration: 400ms;
+  --theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-duration: 200ms;
+
+  --z-media: 1;
+  --z-hero: 2;
+  --z-over: 3;
+  --z-ready: 4;
+  --z-nav: 20;
+  --z-lightbox: 25;
+  --z-cursor: 30;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --u: min(100vw / 415, 100svh / 760);
+
+    --display-size: calc(48 * var(--u) * var(--fit-display));
+    --display-leading: calc(45.75 * var(--u));
+
+    --chapter-title-size: calc(40 * var(--u) * var(--fit-display));
+    --chapter-title-leading: calc(38.125 * var(--u));
+
+    --body-size: calc(18 * var(--u) * var(--fit));
+    --body-leading: calc(20.7 * var(--u));
+
+    --ui-size: calc(14 * var(--u) * var(--fit));
+    --container-pad: var(--edge);
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --edge: clamp(16px, 5vw, 24px);
+    --body-size: clamp(1rem, 3.9vw, 1.125rem);
+    --body-leading: calc(1.4 * var(--body-size));
+    --small-size: max(0.875rem, calc(16 * var(--u) * var(--fit)));
+    --radius-photo: clamp(14px, 5vw, 24px);
+  }
+}
