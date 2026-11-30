@@ -79,7 +79,46 @@
 .link:hover { opacity: 0.6; }
 
 @media (max-width: 1023px) {
-  .pill { display: none; }
+  .brand {
+    top: calc(4px + env(safe-area-inset-top, 0px));
+    width: 105px;
+  }
+
+  .pill {
+    top: calc(52px + env(safe-area-inset-top, 0px));
+    left: var(--container-pad);
+    right: var(--container-pad);
+    max-width: 440px;
+    margin-inline: auto;
+    transform: none;
+    justify-content: space-evenly;
+    gap: 0;
+    padding: 0 4px;
+  }
+
+  .light .pill { background: rgba(26, 20, 34, 0.78); }
+  .dark .pill { background: rgba(250, 246, 239, 0.94); }
+
+  .link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: clamp(2px, 1vw, 8px);
+    font-size: clamp(0.8125rem, 3.6vw, 1rem);
+    font-weight: 500;
+  }
+
+  .pill .link::after {
+    left: 50%;
+    bottom: 5px;
+    width: 12px;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 540px) {
+  .brand { display: none; }
+  .pill { top: calc(8px + env(safe-area-inset-top, 0px)); }
 }
 
 .link::after {

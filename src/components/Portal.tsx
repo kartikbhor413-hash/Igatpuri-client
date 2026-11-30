@@ -24,13 +24,12 @@ const FILL_END = 0.62;
 
 interface PortalProps {
   stateRef: React.RefObject<PortalState>;
-  heroImgSrc: string;
 }
 
 export type PortalHandle = object;
 
 export const Portal = forwardRef<PortalHandle, PortalProps>(function Portal(
-  { stateRef, heroImgSrc },
+  { stateRef },
   _ref
 ) {
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -128,13 +127,18 @@ export const Portal = forwardRef<PortalHandle, PortalProps>(function Portal(
       {/* Media layer */}
       <div ref={mediaRef} className={styles.media} data-layer="media">
         <div className={styles.photoWrap}>
-          <img
-            ref={photoRef}
-            src={heroImgSrc || undefined}
-            alt=""
-            aria-hidden="true"
-            className={styles.heroPhoto}
-          />
+          <picture>
+            <source media="(width <= 767px)" srcSet="/photos/hero-villa-twilight-mobile.webp" />
+            <img
+              ref={photoRef}
+              src="/photos/hero-villa-twilight.webp"
+              alt=""
+              aria-hidden="true"
+              className={styles.heroPhoto}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
           <div className={styles.scrim} aria-hidden="true" />
         </div>
 

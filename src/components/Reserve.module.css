@@ -19,7 +19,8 @@
 .content {
   display: grid;
   gap: 15px;
-  width: min(100% - 28px, 520px);
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100% - 2 * var(--container-pad), 520px);
   margin: 0 auto;
 }
 

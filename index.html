@@ -17,8 +17,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap"
     />
-    <link rel="preload" as="fetch" href="/photos/hero-villa-twilight.png" crossorigin />
-    <link rel="preload" as="fetch" href="/photos/photo-08.jpg" crossorigin />
+    <link rel="preload" as="image" href="/photos/hero-villa-twilight-mobile.webp" media="(width <= 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/photos/hero-villa-twilight.webp" media="(width > 767px)" fetchpriority="high" />
   </head>
   <body>
     <div id="root"></div>

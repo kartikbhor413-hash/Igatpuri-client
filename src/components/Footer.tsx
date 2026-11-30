@@ -1,13 +1,60 @@
-import { BRAND, LOGO_SRC } from "../config";
+import { BRAND, getPhoto, LOGO_SRC } from "../config";
 import styles from "./Footer.module.css";
 
+const footerPhotos = [
+  "photo-01.jpg", "photo-02.jpg", "photo-08.jpg",
+  "photo-07.jpg", "photo-06.jpg", "photo-03.jpg",
+].map(getPhoto);
+const copyrightYear = new Date().getFullYear();
+
 export function Footer() {
+  function backToTop() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+    const homeLinks = document.querySelectorAll<HTMLAnchorElement>('nav a[href="#overview"]');
+    Array.from(homeLinks).find((link) => link.getClientRects().length)?.focus({ preventScroll: true });
+  }
+
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <img className={styles.brand} src={LOGO_SRC} alt={BRAND} width="700" height="300" loading="lazy" decoding="async" />
-        <span className={styles.sub}>5 BHK villa stay</span>
-        <span className={styles.note}>Photos are from the villa&rsquo;s own listing.</span>
+        <div className={styles.columns}>
+          <div data-scroll-reveal>
+            <img className={styles.brand} src={LOGO_SRC} alt={BRAND} width="700" height="300" loading="lazy" decoding="async" />
+            <a className={styles.locationLink} href="#footer-contact">Find us in Igatpuri</a>
+          </div>
+          <nav aria-label="Footer navigation" data-scroll-reveal>
+            <h2>Links</h2>
+            <ul className={styles.links}>
+              <li><button type="button" onClick={backToTop}>Home</button></li>
+              <li><a href="#rooms">Rooms</a></li>
+              <li><a href="#amenities">Amenities</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#footer-contact">Contact</a></li>
+            </ul>
+          </nav>
+          <div id="footer-contact" data-scroll-reveal>
+            <h2>Contact</h2>
+            <ul className={styles.links}>
+              <li>Igatpuri, Nashik, Maharashtra</li>
+              <li><a href="/reserve">Reserve your stay</a></li>
+              <li><a href="https://www.google.com/maps/search/?api=1&query=Igatpuri%2C+Maharashtra">View Igatpuri on Google Maps</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 data-scroll-reveal="heading">Latest photos</h2>
+            <a href="#gallery" className={styles.photos} aria-label="View the villa photo gallery">
+              {footerPhotos.map((photo) => (
+                <img key={photo.file} src={photo.src} alt="" width={photo.w} height={photo.h} loading="lazy" decoding="async" data-scroll-reveal="photo" />
+              ))}
+            </a>
+          </div>
+        </div>
+        <p className={styles.wordmark} data-scroll-reveal="heading" aria-hidden="true">Nature&rsquo;s Trail</p>
+        <div className={styles.bottom} data-scroll-reveal>
+          <small>© {copyrightYear} {BRAND}</small>
+          <button className={styles.top} type="button" onClick={backToTop} aria-label="Back to top">↑</button>
+        </div>
       </div>
     </footer>
   );

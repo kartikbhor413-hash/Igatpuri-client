@@ -8,7 +8,7 @@ export function HeroCopy({ onGallery }: { onGallery: () => void }) {
       <div className={styles.content}>
         <div className={styles.badge} data-intro="badge">
           <img src={LOGO_SRC} alt="Nature 5 BHK Villa" width="700" height="300" />
-          <p>5 BHK Villa Â· Indoor Pool Â· Garden</p>
+          <p>5 BHK Villa &middot; Indoor Pool &middot; Garden</p>
         </div>
         <h1 className={styles.headline}>
           <span><Words text="A villa for" /></span>{" "}

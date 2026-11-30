@@ -29,7 +29,6 @@ export function getPhoto(file: string): PhotoEntry {
   return entry;
 }
 
-export const HERO_PHOTO_SRC = "/photos/hero-villa-twilight.png";
 export const POOL_PHOTO = getPhoto("photo-08.jpg");
 
 export const ROOM_PHOTOS: PhotoEntry[] = [
@@ -47,9 +46,13 @@ export const SPACE_PHOTOS: Array<{ photo: PhotoEntry; span: number }> = [
   { photo: getPhoto("photo-10.jpg"), span: 4 },
 ];
 
-export const OUTDOOR_PAIR: PhotoEntry[] = [
-  getPhoto("photo-02.jpg"),
-  getPhoto("photo-01.jpg"),
-];
+export const navLinks = [
+  { id: "overview", label: "Overview", primary: true },
+  { id: "highlights", label: "Highlights", primary: true },
+  { id: "pool", label: "Pool", primary: true },
+  { id: "rooms", label: "Rooms", primary: true },
+  { id: "spaces", label: "Shared spaces", primary: false },
+  { id: "gallery", label: "Gallery", primary: true },
+] as const;
 
-export const OUTDOOR_WIDE = getPhoto("photo-06.jpg");
+export type NavActive = (typeof navLinks)[number]["id"];

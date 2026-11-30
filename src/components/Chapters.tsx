@@ -3,11 +3,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   POOL_PHOTO,
-  ROOM_PHOTOS,
   SPACE_PHOTOS,
-  OUTDOOR_PAIR,
-  OUTDOOR_WIDE,
 } from "../config";
+import { RoomCarousel } from "./RoomCarousel";
 import styles from "./Chapters.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -46,19 +44,8 @@ function RevealBlock({ children, className, style }: { children: React.ReactNode
 }
 
 export function Chapters() {
-  const rowRef = useRef<HTMLDivElement>(null);
   const poolImgRef = useRef<HTMLImageElement>(null);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Rooms scroller prev/next
-  const scrollRow = (dir: -1 | 1) => {
-    const row = rowRef.current;
-    if (!row) return;
-    const card = row.querySelector(`.${styles.roomCard}`) as HTMLElement | null;
-    if (!card) return;
-    const cardW = card.offsetWidth + 24; // gap approx
-    row.scrollBy({ left: dir * cardW, behavior: "smooth" });
-  };
 
   // Pool parallax
   useEffect(() => {
@@ -98,6 +85,7 @@ export function Chapters() {
             </div>
             <div className={styles.poolImgWrap}>
               <img
+                data-scroll-reveal="photo"
                 ref={poolImgRef}
                 src={POOL_PHOTO.src}
                 alt={POOL_PHOTO.caption}
@@ -111,7 +99,7 @@ export function Chapters() {
       </section>
 
       {/* ── Rooms ── */}
-      <section id="rooms" className={styles.section}>
+      <section id="rooms" className={`${styles.section} ${styles.rooms}`}>
         <div className={styles.container}>
           <RevealBlock>
             <span className={styles.eyebrow}>Where you&rsquo;ll sleep</span>
@@ -121,42 +109,7 @@ export function Chapters() {
               bunk room with board games for the kids.
             </p>
           </RevealBlock>
-          <div className={styles.roomsRow}>
-            <button
-              className={styles.scrollBtn}
-              onClick={() => scrollRow(-1)}
-              aria-label="Previous room"
-            >
-              ←
-            </button>
-            <div
-              ref={rowRef}
-              className={styles.roomScroller}
-              tabIndex={0}
-              role="region"
-              aria-label="Room photos"
-            >
-              {ROOM_PHOTOS.map((photo) => (
-                <div key={photo.file} className={styles.roomCard}>
-                  <img
-                    src={photo.src}
-                    alt={photo.caption}
-                    className={styles.roomImg}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className={styles.caption}>{photo.caption}</span>
-                </div>
-              ))}
-            </div>
-            <button
-              className={styles.scrollBtn}
-              onClick={() => scrollRow(1)}
-              aria-label="Next room"
-            >
-              →
-            </button>
-          </div>
+          <RoomCarousel />
         </div>
       </section>
 
@@ -175,6 +128,7 @@ export function Chapters() {
                 style={{ "--col-span": span } as React.CSSProperties}
               >
                 <img
+                  data-scroll-reveal="photo"
                   src={photo.src}
                   alt={photo.caption}
                   className={styles.spaceImg}
@@ -188,41 +142,6 @@ export function Chapters() {
         </div>
       </section>
 
-      {/* ── Outdoors ── */}
-      <section id="outdoors" className={styles.section}>
-        <div className={styles.container}>
-          <RevealBlock>
-            <span className={styles.eyebrow}>Outside</span>
-            <h2 className={styles.chapterTitle}>Garden, courtyard and sunsets</h2>
-          </RevealBlock>
-          <RevealBlock className={styles.outdoorPair}>
-            {OUTDOOR_PAIR.map((photo) => (
-              <div key={`${photo.file}-out`} className={styles.outdoorCard}>
-                <img
-                  src={photo.src}
-                  alt={photo.caption}
-                  className={styles.outdoorImg}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className={styles.caption}>{photo.caption}</span>
-              </div>
-            ))}
-          </RevealBlock>
-          <RevealBlock>
-            <div className={styles.outdoorWide}>
-              <img
-                src={OUTDOOR_WIDE.src}
-                alt={OUTDOOR_WIDE.caption}
-                className={styles.outdoorWideImg}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className={styles.caption}>{OUTDOOR_WIDE.caption}</span>
-            </div>
-          </RevealBlock>
-        </div>
-      </section>
     </div>
   );
 }

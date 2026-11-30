@@ -6,10 +6,9 @@ import {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HERO_PHOTO_SRC, POOL_PHOTO } from "../config";
-import { loadImagesAndFonts } from "../lib/loadImages";
+import { POOL_PHOTO, navLinks, type NavActive } from "../config";
 import { seg } from "../lib/math";
-import { Nav, navLinks, type NavTheme, type NavActive } from "./Nav";
+import { Nav, type NavTheme } from "./Nav";
 import { Portal, type PortalState } from "./Portal";
 import { Preloader } from "./Preloader";
 import { HeroCopy } from "./HeroCopy";
@@ -39,8 +38,6 @@ function unlockScroll() {
 }
 
 export function Page() {
-  const [heroSrc, setHeroSrc] = useState("");
-  const [poolSrc, setPoolSrc] = useState("");
   const [navTheme, setNavTheme] = useState<NavTheme>("light");
   const [navActive, setNavActive] = useState<NavActive>("overview");
   const prefersReduced = useRef(
@@ -71,14 +68,13 @@ export function Page() {
     const trigger = pinTrigger.current;
     const section = document.getElementById(id);
     const reduced = prefersReduced.current;
-    const brand = document.querySelector("[data-intro='nav'] a");
-    const headerBottom = brand?.getBoundingClientRect().bottom ?? 0;
     let top = 0;
 
     if (id === "highlights" && trigger) {
       top = trigger.start + (trigger.end - trigger.start) * (reduced ? 0.7 : 0.9);
     } else if (id !== "overview" && section) {
-      top = section.getBoundingClientRect().top + window.scrollY - headerBottom - 24;
+      section.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
+      return;
     }
 
     window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "instant" : "smooth" });
@@ -244,61 +240,10 @@ export function Page() {
     lockScroll();
 
     const isReduced = prefersReduced.current;
-    const ctrl = new AbortController();
     const ctx = gsap.context(() => {});
 
-    let rafCounter = 0;
-    let rafPaint = 0;
-    let loadCleanup: (() => void) | null = null;
-
-    const run = async () => {
-      // --- Load images + fonts ---
+    const run = () => {
       const counterTarget = { val: 0 };
-
-      const quickToCounter = !isReduced && counterRef.current
-        ? ctx.add(() => gsap.quickTo(counterTarget, "val", { duration: 0.4, ease: "power1.out" }))
-        : null;
-
-      const updateCounter = () => {
-        if (!counterRef.current || isReduced) return;
-        const v = Math.min(100, Math.round(counterTarget.val * 100));
-        const digits = v < 10 ? `0${v}` : `${v}`;
-        counterRef.current.textContent = `${digits}%`;
-      };
-
-      // Poll the counter target
-      if (quickToCounter) {
-        const pollCounter = () => {
-          if (ctrl.signal.aborted) return;
-          updateCounter();
-          rafCounter = window.requestAnimationFrame(pollCounter);
-        };
-        rafCounter = window.requestAnimationFrame(pollCounter);
-      }
-
-      const result = await loadImagesAndFonts(
-        [HERO_PHOTO_SRC, POOL_PHOTO.src],
-        (p) => {
-          if (quickToCounter) quickToCounter(p * 0.9);
-        },
-        ctrl.signal
-      );
-
-      if (ctrl.signal.aborted) {
-        result.cleanup();
-        return;
-      }
-      loadCleanup = result.cleanup;
-      window.cancelAnimationFrame(rafCounter);
-
-      // Set resolved srcs
-      const heroPhotoSrc = result.urls[HERO_PHOTO_SRC] || HERO_PHOTO_SRC;
-      setHeroSrc(heroPhotoSrc);
-      setPoolSrc(result.urls[POOL_PHOTO.src] || POOL_PHOTO.src);
-
-      // Give React one frame to paint the images
-      await new Promise<void>((resolve) => { rafPaint = window.requestAnimationFrame(() => resolve()); });
-      if (ctrl.signal.aborted) return;
 
       // --- Collect DOM targets ---
       const mediaEl = mainRef.current?.querySelector("[data-layer='media']") as HTMLElement | null;
@@ -314,7 +259,6 @@ export function Page() {
       const counterEl = counterRef.current;
       const readyEl = readySectionRef.current;
 
-      quickToCounter?.tween.kill();
       ctx.add(() => {
         if (isReduced) {
           // Reduced motion: everything fades in together at 0.4s
@@ -345,7 +289,7 @@ export function Page() {
         if (leadEl) gsap.set(leadEl, { opacity: 0 });
         if (navEl) gsap.set(navEl, { opacity: 0 });
 
-        // 0 ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ 0.5: counter to 100
+        // Ramp the counter to 100% over the first half second.
         if (counterEl) {
           tl.to(counterTarget, {
             val: 1,
@@ -529,12 +473,9 @@ export function Page() {
 
     };
 
-    run().catch(console.error);
+    run();
 
     return () => {
-      ctrl.abort();
-      window.cancelAnimationFrame(rafCounter);
-      window.cancelAnimationFrame(rafPaint);
       const timeline = readyTlRef.current as (gsap.core.Timeline & { _cleanup?: () => void }) | null;
       timeline?._cleanup?.();
       ctx.revert();
@@ -543,7 +484,6 @@ export function Page() {
       readyShown.current = false;
       portalState.current = { face: 0, flash: 0, p: 0 };
       history.scrollRestoration = previousRestoration;
-      loadCleanup?.();
       unlockScroll();
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -590,7 +530,7 @@ export function Page() {
           <Preloader counterRef={counterRef} />
 
           {/* Media + Over layers via Portal */}
-          <Portal stateRef={portalState} heroImgSrc={heroSrc} />
+          <Portal stateRef={portalState} />
 
           {/* Hero copy layer z-2 */}
           <div data-layer="heroCopy" ref={heroCopyRef} className={styles.heroLayer}>
@@ -600,7 +540,7 @@ export function Page() {
           {/* Ready layer z-4 */}
           <Ready
             sectionRef={readySectionRef}
-            poolImgSrc={poolSrc}
+            poolImgSrc={POOL_PHOTO.src}
             onGallery={handleGallery}
             cardBoxRef={cardBoxRef}
             floatWrapRef={floatWrapRef}

@@ -10,7 +10,7 @@
 .container {
   margin: 0 auto;
   padding: 0 var(--container-pad);
-  max-width: calc(1440 * var(--u));
+  max-width: var(--content-width);
 }
 
 .eyebrow {
@@ -70,57 +70,14 @@
 }
 
 /* Rooms */
-.roomsRow {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: calc(16 * var(--u));
-  margin-top: calc(32 * var(--u));
+.rooms {
+  background: var(--night);
+  color: var(--ivory);
 }
 
-.roomScroller {
-  display: flex;
-  gap: calc(24 * var(--u));
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  flex: 1;
-  outline: none;
-  scrollbar-width: none;
-}
-.roomScroller::-webkit-scrollbar { display: none; }
-
-.roomCard {
-  flex: 0 0 calc(380 * var(--u));
-  scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  gap: calc(10 * var(--u));
-}
-
-.roomImg {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: var(--radius-photo);
-  display: block;
-}
-
-.scrollBtn {
-  flex-shrink: 0;
-  width: var(--button-height);
-  height: var(--button-height);
-  border-radius: 50%;
-  background: var(--glass-on-white);
-  font-size: calc(18 * var(--u));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink);
-  transition: opacity var(--hover-duration);
-  border: none;
-}
-.scrollBtn:hover { opacity: 0.6; }
+.rooms .eyebrow { color: var(--gold); }
+.rooms .chapterTitle { color: var(--ivory); }
+.rooms .chapterBody, .rooms .caption { color: #e5dbe4; }
 
 .caption {
   font-size: var(--small-size);
@@ -153,42 +110,9 @@
   display: block;
 }
 
-/* Outdoors */
-.outdoorPair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(20 * var(--u));
-  margin-top: calc(40 * var(--u));
-}
-
-.outdoorCard {
-  display: flex;
-  flex-direction: column;
-  gap: calc(10 * var(--u));
-}
-
-.outdoorImg {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: var(--radius-photo);
-  display: block;
-}
-
-.outdoorWide {
-  margin-top: calc(20 * var(--u));
-  display: flex;
-  flex-direction: column;
-  gap: calc(10 * var(--u));
-}
-
-.outdoorWideImg {
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 1280 / 620;
-  object-fit: cover;
-  border-radius: var(--radius-photo);
-  display: block;
+@media (min-width: 1024px) {
+  .spaceItem:nth-child(2), .spaceItem:nth-child(4) { --reveal-delay: 80ms; }
+  .spaceItem:nth-child(5) { --reveal-delay: 160ms; }
 }
 
 /* Mobile */
@@ -209,32 +133,4 @@
     grid-column: span 1;
   }
 
-  .outdoorPair {
-    grid-template-columns: 1fr;
-  }
-
-  .roomCard {
-    flex: 0 0 calc(280 * var(--u));
-  }
-
-  .container {
-    padding: 0 var(--edge);
-  }
-}
-
-@media (max-width: 599px) {
-  .roomsRow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 48px 48px;
-  }
-
-  .roomScroller {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .roomCard { flex-basis: min(78%, 300px); }
-  .scrollBtn { grid-row: 2; width: 48px; height: 48px; }
-  .scrollBtn:first-child { grid-column: 2; }
-  .scrollBtn:last-child { grid-column: 3; }
 }

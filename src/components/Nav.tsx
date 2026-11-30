@@ -1,20 +1,8 @@
 import { type MouseEvent } from "react";
-import { LOGO_SRC } from "../config";
+import { BRAND, LOGO_SRC, navLinks, type NavActive } from "../config";
 import styles from "./Nav.module.css";
 
 export type NavTheme = "light" | "dark";
-
-export const navLinks = [
-  { id: "overview", label: "Overview", primary: true },
-  { id: "highlights", label: "Highlights", primary: true },
-  { id: "pool", label: "Pool", primary: true },
-  { id: "rooms", label: "Rooms", primary: true },
-  { id: "spaces", label: "Shared spaces", primary: false },
-  { id: "outdoors", label: "Outdoors", primary: false },
-  { id: "gallery", label: "Gallery", primary: true },
-] as const;
-
-export type NavActive = (typeof navLinks)[number]["id"];
 
 interface NavProps {
   theme: NavTheme;
@@ -32,7 +20,7 @@ export function Nav({ theme, active, onNavigate }: NavProps) {
   return (
     <nav className={`${styles.nav} ${styles[theme]}`} data-intro="nav" aria-label="Primary">
       <a href="#overview" className={styles.brand} onClick={(event) => navigate(event, "overview")}>
-        <img src={LOGO_SRC} alt="Nature 5 BHK Villa â€” home" width="700" height="300" />
+        <img src={LOGO_SRC} alt={BRAND + " home"} width="700" height="300" />
       </a>
 
       <div className={styles.pill}>

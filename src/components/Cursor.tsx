@@ -11,7 +11,7 @@ export function Cursor() {
     const disc = discRef.current;
     if (!disc) return;
 
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     if (!mq.matches) return;
 
     let active = false;
@@ -40,6 +40,9 @@ export function Cursor() {
       if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       tx = e.clientX;
       ty = e.clientY;
+      disc.dataset.interactive = String(e.target instanceof Element && Boolean(
+        e.target.closest("a[href], button:not(:disabled), input, textarea, select"),
+      ));
       if (!active) {
         x = tx;
         y = ty;
