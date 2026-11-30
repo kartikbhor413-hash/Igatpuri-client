@@ -73,7 +73,7 @@
 .day { min-height: 42px; border-radius: 50%; font-size: 0.9rem; }
 .day[data-in-range] { background: #e8ebdf; border-radius: 4px; }
 .day[aria-pressed="true"] { background: #475739; color: white; font-weight: 500; }
-.day:disabled, .controls button:disabled, .copy:disabled { opacity: 0.44; cursor: default; }
+.day:disabled, .controls button:disabled { opacity: 0.44; cursor: default; }
 
 .hint { margin-top: 8px; color: var(--grey); font-size: 0.83rem; line-height: 1.45; }
 .dates { align-items: flex-start; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2d9ca; font-size: 0.82rem; }
@@ -81,12 +81,19 @@
 .guests p { margin-top: 6px; font-size: 1.125rem; }
 .summary { background: #eaede2; }
 .summary h2 { margin-bottom: 8px; }
-.copy {
+.enquire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   min-height: 48px;
   border-radius: 4px;
   background: var(--gold-gradient);
   color: var(--ink);
   font-weight: 500;
 }
-.request { width: 100%; min-height: 105px; padding: 10px; font: inherit; }
 .page :focus-visible { outline: 2px solid #475739; outline-offset: 2px; }
+
+.preview { padding: 14px; border: 1px solid #e2d9ca; border-radius: 4px; font-size: 0.9rem; }
+.preview summary { cursor: pointer; font-weight: 500; }
+.preview p { margin-top: 8px; white-space: pre-line; line-height: 1.55; }

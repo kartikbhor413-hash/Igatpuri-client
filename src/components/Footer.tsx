@@ -1,4 +1,4 @@
-import { BRAND, getPhoto, LOGO_SRC } from "../config";
+import { BRAND, getPhoto, LOGO_SRC, VILLA_PHONE, VILLA_TEL, villaWhatsAppUrl } from "../config";
 import styles from "./Footer.module.css";
 
 const footerPhotos = [
@@ -37,6 +37,8 @@ export function Footer() {
             <h2>Contact</h2>
             <ul className={styles.links}>
               <li>Igatpuri, Nashik, Maharashtra</li>
+              <li><a href={VILLA_TEL}>{VILLA_PHONE}</a></li>
+              <li><a href={villaWhatsAppUrl()}>Enquire on WhatsApp</a></li>
               <li><a href="/reserve">Reserve your stay</a></li>
               <li><a href="https://www.google.com/maps/search/?api=1&query=Igatpuri%2C+Maharashtra">View Igatpuri on Google Maps</a></li>
             </ul>

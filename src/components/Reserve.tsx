@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BRAND, LOGO_SRC } from "../config";
+import { LOGO_SRC, VILLA_ENQUIRY_MESSAGE, VILLA_PHONE, VILLA_TEL, villaWhatsAppUrl } from "../config";
 import styles from "./Reserve.module.css";
 
 const weekdays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -20,33 +20,27 @@ export function Reserve() {
   const [checkIn, setCheckIn] = useState<Date | null>(null);
   const [checkOut, setCheckOut] = useState<Date | null>(null);
   const [guests, setGuests] = useState(2);
-  const [result, setResult] = useState<"copied" | "manual" | null>(null);
   const startDay = month.getDay();
   const dayCount = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   const nights = checkIn && checkOut
     ? Math.round((checkOut.getTime() - checkIn.getTime()) / 86_400_000)
     : 0;
-  const request = checkIn && checkOut
-    ? `Hello, I'd like to enquire about a stay at ${BRAND} for ${guests} ${guests === 1 ? "guest" : "guests"}.\nCheck-in: ${shortDate.format(checkIn)}\nCheck-out: ${shortDate.format(checkOut)}\nPlease confirm availability and the total rate.`
-    : "";
+  const request = [
+    VILLA_ENQUIRY_MESSAGE,
+    "",
+    `Guests: ${guests}`,
+    checkIn && `Check-in: ${shortDate.format(checkIn)}`,
+    checkOut && `Check-out: ${shortDate.format(checkOut)}`,
+    nights > 0 && `Nights: ${nights}`,
+    "Please confirm availability and the total rate.",
+  ].filter((line) => typeof line === "string").join("\n");
 
   function selectDate(day: Date) {
-    setResult(null);
     if (!checkIn || checkOut || day <= checkIn) {
       setCheckIn(day);
       setCheckOut(null);
     } else {
       setCheckOut(day);
-    }
-  }
-
-  async function copyRequest() {
-    if (!request) return;
-    try {
-      await navigator.clipboard.writeText(request);
-      setResult("copied");
-    } catch {
-      setResult("manual");
     }
   }
 
@@ -100,8 +94,8 @@ export function Reserve() {
           </div>
           <div className={styles.controls}>
             <button type="button" aria-label="Remove one guest" disabled={guests <= 1}
-              onClick={() => { setGuests(guests - 1); setResult(null); }}>−</button>
-            <button type="button" aria-label="Add one guest" onClick={() => { setGuests(guests + 1); setResult(null); }}>+</button>
+              onClick={() => setGuests(guests - 1)}>−</button>
+            <button type="button" aria-label="Add one guest" onClick={() => setGuests(guests + 1)}>+</button>
           </div>
         </section>
 
@@ -111,13 +105,16 @@ export function Reserve() {
           <p className={styles.hint}>Rates and availability are confirmed by the villa host.</p>
         </section>
 
-        <button type="button" className={styles.copy} disabled={!request} onClick={() => void copyRequest()}>
-          Copy Booking Request
-        </button>
-        {result && <p className={styles.hint} role="status">
-          {result === "copied" ? "Request copied. You can share it with the villa host." : "Select and copy the request below."}
-        </p>}
-        {result === "manual" && <textarea className={styles.request} aria-label="Booking request" readOnly value={request} />}
+        <details className={styles.preview}>
+          <summary>Preview WhatsApp message</summary>
+          <p>{request}</p>
+        </details>
+        <a className={styles.enquire} href={villaWhatsAppUrl(request)}>
+          Enquire on WhatsApp
+        </a>
+        <p className={styles.hint}>
+          Send the prefilled message in WhatsApp or call <a href={VILLA_TEL}>{VILLA_PHONE}</a>.
+        </p>
       </div>
     </main>
   );

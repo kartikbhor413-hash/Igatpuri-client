@@ -6,7 +6,7 @@ import {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { POOL_PHOTO, navLinks, type NavActive } from "../config";
+import { POOL_PHOTO, navLinks, villaWhatsAppUrl, type NavActive } from "../config";
 import { seg } from "../lib/math";
 import { Nav, type NavTheme } from "./Nav";
 import { Portal, type PortalState } from "./Portal";
@@ -38,6 +38,7 @@ function unlockScroll() {
 }
 
 export function Page() {
+  const [introComplete, setIntroComplete] = useState(false);
   const [navTheme, setNavTheme] = useState<NavTheme>("light");
   const [navActive, setNavActive] = useState<NavActive>("overview");
   const prefersReduced = useRef(
@@ -265,7 +266,12 @@ export function Page() {
           if (mediaEl) gsap.set(mediaEl, { scale: 1, opacity: 0 });
           if (overEl) gsap.set(overEl, { scale: 1 });
           const targets = [mediaEl, navEl, badgeEl, headlineEl, buttonsEl, leadEl].filter(Boolean);
-          gsap.to(targets, { opacity: 1, duration: 0.4, ease: "power1.out" });
+          gsap.to(targets, {
+            opacity: 1,
+            duration: 0.4,
+            ease: "power1.out",
+            onComplete: () => setIntroComplete(true),
+          });
           portalState.current.face = 1;
           setupScrollTrigger(isReduced, heroCopyEl, readyEl);
           unlockScroll();
@@ -275,6 +281,7 @@ export function Page() {
 
         // --- M1 Intro timeline ---
         const tl = gsap.timeline({ onComplete: () => {
+          setIntroComplete(true);
           unlockScroll();
           ScrollTrigger.refresh();
         }});
@@ -523,6 +530,11 @@ export function Page() {
   return (
     <>
       <Nav theme={chapter ? "dark" : navTheme} active={chapter ?? navActive} onNavigate={navigate} />
+      {introComplete && (
+        <a className={styles.sideContact} href={villaWhatsAppUrl()} aria-label="Enquire about the villa on WhatsApp">
+          <img src="/whatsapp-enquiry.webp" alt="" width="56" height="56" />
+        </a>
+      )}
       {/* Pin wrapper */}
       <div>
         <main id="overview" ref={mainRef} className={styles.main}>

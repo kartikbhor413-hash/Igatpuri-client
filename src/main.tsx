@@ -8,18 +8,22 @@ import { Chapters } from "./components/Chapters";
 import { Amenities } from "./components/Amenities";
 import { Gallery } from "./components/Gallery";
 import { Footer } from "./components/Footer";
+import { NotFound } from "./components/NotFound";
 import { Reserve } from "./components/Reserve";
 import { BookingPanel } from "./components/VillaShowcase";
 import { ScrollReveals } from "./components/ScrollReveals";
 import { ExploreIgatpuri } from "./components/ExploreIgatpuri";
 
-const isReserve = /^\/reserve\/?$/.test(window.location.pathname);
+const path = window.location.pathname;
+const isHome = path === "/" || path === "/index.html";
+const isReserve = /^\/reserve(?:\/index\.html|\/)?$/.test(path);
+if (!isHome && !isReserve) document.title = "Page Not Found — Nature’s Trail Stays";
 if (isReserve) document.title = "Reserve Your Stay — Nature’s Trail Stays";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Cursor />
-    {isReserve ? <Reserve /> : (
+    {isReserve ? <Reserve /> : isHome ? (
       <>
         <Page />
         <Chapters />
@@ -30,6 +34,6 @@ createRoot(document.getElementById("root")!).render(
         <Footer />
         <ScrollReveals />
       </>
-    )}
+    ) : <NotFound />}
   </StrictMode>
 );

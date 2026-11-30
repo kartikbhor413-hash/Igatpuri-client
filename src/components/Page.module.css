@@ -11,3 +11,19 @@
   z-index: var(--z-hero);
   pointer-events: none;
 }
+
+.sideContact {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  filter: drop-shadow(0 3px 7px #0006);
+}
+
+.sideContact img { display: block; width: 100%; height: auto; }
+.sideContact:focus-visible { outline: 2px solid #e8c780; outline-offset: 3px; }
