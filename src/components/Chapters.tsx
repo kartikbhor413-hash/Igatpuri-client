@@ -12,10 +12,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 function RevealBlock({ children, className, style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    if (reduced || !ref.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !ref.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ref.current,
@@ -34,10 +33,10 @@ function RevealBlock({ children, className, style }: { children: React.ReactNode
       );
     });
     return () => ctx.revert();
-  }, [reduced]);
+  }, []);
 
   return (
-    <div ref={ref} className={className} style={{ ...(style ?? {}), ...(reduced ? {} : { opacity: 0 }) }}>
+    <div ref={ref} className={className} style={style}>
       {children}
     </div>
   );
@@ -45,11 +44,10 @@ function RevealBlock({ children, className, style }: { children: React.ReactNode
 
 export function Chapters() {
   const poolImgRef = useRef<HTMLImageElement>(null);
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Pool parallax
   useEffect(() => {
-    if (reduced || !poolImgRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !poolImgRef.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         poolImgRef.current,
@@ -67,7 +65,7 @@ export function Chapters() {
       );
     });
     return () => ctx.revert();
-  }, [reduced]);
+  }, []);
 
   return (
     <div className={styles.chapters}>
@@ -77,7 +75,7 @@ export function Chapters() {
           <RevealBlock className={styles.poolLayout}>
             <div className={styles.poolText}>
               <span className={styles.eyebrow}>Indoor pool</span>
-              <h2 className={styles.chapterTitle}>Swim whenever you like</h2>
+              <h2 className={styles.chapterTitle}>Swim in the indoor pool</h2>
               <p className={styles.chapterBody}>
                 The pool is indoors, framed by windows and wall art, with room
                 beside it to sit and dry off.
@@ -88,7 +86,11 @@ export function Chapters() {
                 data-scroll-reveal="photo"
                 ref={poolImgRef}
                 src={POOL_PHOTO.src}
-                alt={POOL_PHOTO.caption}
+                srcSet={POOL_PHOTO.srcSet}
+                sizes="(max-width: 1023px) 94vw, 600px"
+                alt={POOL_PHOTO.alt}
+                width={POOL_PHOTO.w}
+                height={POOL_PHOTO.h}
                 className={styles.poolImg}
                 loading="lazy"
                 decoding="async"
@@ -130,7 +132,11 @@ export function Chapters() {
                 <img
                   data-scroll-reveal="photo"
                   src={photo.src}
-                  alt={photo.caption}
+                  srcSet={photo.srcSet}
+                  sizes="(max-width: 1023px) 94vw, 640px"
+                  alt={photo.alt}
+                  width={photo.w}
+                  height={photo.h}
                   className={styles.spaceImg}
                   loading="lazy"
                   decoding="async"

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { LOGO_SRC, VILLA_ENQUIRY_MESSAGE, VILLA_PHONE, VILLA_TEL, villaWhatsAppUrl } from "../config";
 import styles from "./Reserve.module.css";
 
@@ -11,12 +11,22 @@ function firstOfMonth(date: Date, offset = 0) {
   return new Date(date.getFullYear(), date.getMonth() + offset, 1);
 }
 
-export function Reserve() {
-  const [today] = useState(() => {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  });
-  const [month, setMonth] = useState(() => firstOfMonth(today));
+function localDateKey() {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join("-");
+}
+
+function subscribeToDate(onChange: () => void) {
+  const timer = setInterval(onChange, 60_000);
+  return () => clearInterval(timer);
+}
+
+export function Reserve({ buildDate }: { buildDate?: string }) {
+  const dateKey = useSyncExternalStore(subscribeToDate, localDateKey, () => buildDate ?? localDateKey());
+  const [year, monthNumber, date] = dateKey.split("-").map(Number);
+  const today = new Date(year, monthNumber - 1, date);
+  const [selectedMonth, setMonth] = useState<Date | null>(null);
+  const month = selectedMonth ?? firstOfMonth(today);
   const [checkIn, setCheckIn] = useState<Date | null>(null);
   const [checkOut, setCheckOut] = useState<Date | null>(null);
   const [guests, setGuests] = useState(2);
@@ -52,7 +62,7 @@ export function Reserve() {
       </header>
       <div className={styles.content}>
         <div className={styles.intro}>
-          <p className={styles.eyebrow}>Reserve your stay</p>
+          <p className={styles.eyebrow}>Reserve your stay in Igatpuri</p>
           <h1>Plan your <em>stay</em></h1>
         </div>
 

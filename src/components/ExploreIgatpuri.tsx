@@ -17,6 +17,7 @@ export function ExploreIgatpuri() {
       <section className={styles.nearby} aria-labelledby="nearby-title">
         <div className={styles.container}>
           <h2 id="nearby-title" data-scroll-reveal="heading">Around Igatpuri</h2>
+          <p>Set in Igatpuri in Maharashtra’s Nashik district, our five-bedroom villa makes a weekend base for families and friends travelling from Mumbai.</p>
           <ul className={styles.grid}>
             {places.map(({ name, description }) => (
               <li key={name} className={styles.card} data-scroll-reveal>

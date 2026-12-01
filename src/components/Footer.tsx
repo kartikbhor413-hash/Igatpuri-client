@@ -5,9 +5,9 @@ const footerPhotos = [
   "photo-01.jpg", "photo-02.jpg", "photo-08.jpg",
   "photo-07.jpg", "photo-06.jpg", "photo-03.jpg",
 ].map(getPhoto);
-const copyrightYear = new Date().getFullYear();
+const currentYear = String(new Date().getFullYear());
 
-export function Footer() {
+export function Footer({ year = currentYear }: { year?: string }) {
   function backToTop() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
@@ -26,7 +26,7 @@ export function Footer() {
           <nav aria-label="Footer navigation" data-scroll-reveal>
             <h2>Links</h2>
             <ul className={styles.links}>
-              <li><button type="button" onClick={backToTop}>Home</button></li>
+              <li><a href="#overview" onClick={(event) => { event.preventDefault(); backToTop(); }}>Home</a></li>
               <li><a href="#rooms">Rooms</a></li>
               <li><a href="#amenities">Amenities</a></li>
               <li><a href="#gallery">Gallery</a></li>
@@ -40,7 +40,7 @@ export function Footer() {
               <li><a href={VILLA_TEL}>{VILLA_PHONE}</a></li>
               <li><a href={`mailto:${VILLA_EMAIL}`}>{VILLA_EMAIL}</a></li>
               <li><a href={villaWhatsAppUrl()}>Enquire on WhatsApp</a></li>
-              <li><a href="/reserve">Reserve your stay</a></li>
+              <li><a href="/reserve/">Reserve your stay</a></li>
               <li><a href={IGATPURI_MAP_URL}>View Igatpuri on Google Maps</a></li>
             </ul>
           </div>
@@ -48,7 +48,7 @@ export function Footer() {
             <h2 data-scroll-reveal="heading">Latest photos</h2>
             <a href="#gallery" className={styles.photos} aria-label="View the villa photo gallery">
               {footerPhotos.map((photo) => (
-                <img key={photo.file} src={photo.src} alt="" width={photo.w} height={photo.h} loading="lazy" decoding="async" data-scroll-reveal="photo" />
+                <img key={photo.file} src={photo.src} srcSet={photo.srcSet} sizes="120px" alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" decoding="async" data-scroll-reveal="photo" />
               ))}
             </a>
             <a className={styles.instagramLink} href={VILLA_INSTAGRAM_URL}>Follow us on Instagram</a>
@@ -56,7 +56,7 @@ export function Footer() {
         </div>
         <p className={styles.wordmark} data-scroll-reveal="heading" aria-hidden="true">Nature&rsquo;s Trail</p>
         <div className={styles.bottom} data-scroll-reveal>
-          <small>© {copyrightYear} {BRAND}</small>
+          <small>© {year} {BRAND}</small>
           <button className={styles.top} type="button" onClick={backToTop} aria-label="Back to top">↑</button>
         </div>
       </div>

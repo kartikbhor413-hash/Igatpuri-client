@@ -8,7 +8,6 @@
   align-items: flex-start;
   pointer-events: none;
   padding-top: env(safe-area-inset-top, 0px);
-  opacity: 0;
   transition: color var(--theme-duration) var(--theme-ease);
 }
 

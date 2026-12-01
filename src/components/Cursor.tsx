@@ -13,6 +13,7 @@ export function Cursor() {
 
     const mq = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     if (!mq.matches) return;
+    document.documentElement.dataset.customCursor = "true";
 
     let active = false;
     let tx = -100;
@@ -33,6 +34,8 @@ export function Cursor() {
       if (active) {
         active = false;
         disc.style.opacity = "0";
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
       }
     };
 
@@ -49,6 +52,10 @@ export function Cursor() {
         disc.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
         show();
       }
+      if (!rafId && (x !== tx || y !== ty)) {
+        last = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     const onLeave = (e: MouseEvent) => {
@@ -60,21 +67,23 @@ export function Cursor() {
     const tick = (now: number) => {
       const dt = Math.min(100, Math.max(0, now - last));
       last = now;
-      if (active) {
-        const k = 1 - Math.pow(1 - FOLLOW_RATE, dt / FRAME_MS);
-        x += (tx - x) * k;
-        y += (ty - y) * k;
-        disc.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      const k = 1 - Math.pow(1 - FOLLOW_RATE, dt / FRAME_MS);
+      x += (tx - x) * k;
+      y += (ty - y) * k;
+      if (Math.hypot(tx - x, ty - y) < 0.2) {
+        x = tx;
+        y = ty;
       }
-      rafId = window.requestAnimationFrame(tick);
+      disc.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      rafId = x !== tx || y !== ty ? window.requestAnimationFrame(tick) : 0;
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("mouseout", onLeave);
     window.addEventListener("blur", hide);
-    rafId = window.requestAnimationFrame(tick);
 
     return () => {
+      delete document.documentElement.dataset.customCursor;
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("mouseout", onLeave);
       window.removeEventListener("blur", hide);

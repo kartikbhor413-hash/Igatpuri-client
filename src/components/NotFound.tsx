@@ -10,7 +10,7 @@ export function NotFound() {
       <p>The page you’re looking for may have moved.</p>
       <div className={styles.links}>
         <a href="/">Back to the villa</a>
-        <a href="/reserve">Reserve your stay</a>
+        <a href="/reserve/">Reserve your stay</a>
       </div>
     </main>
   );

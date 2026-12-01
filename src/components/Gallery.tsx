@@ -174,7 +174,9 @@ export function Gallery() {
               >
                 <img
                   src={photo.src}
-                  alt={photo.caption}
+                  srcSet={photo.srcSet}
+                  sizes="(max-width: 1023px) 47vw, (max-width: 1280px) 31vw, 400px"
+                  alt={photo.alt}
                   className={styles.thumbImg}
                   width={photo.w}
                   height={photo.h}
@@ -218,7 +220,7 @@ export function Gallery() {
               data-zoomed={lb.zoom > 1}
               style={{ "--photo-ratio": currentPhoto.w / currentPhoto.h, "--photo-zoom": lb.zoom } as CSSProperties}>
               <div className={styles.zoomCanvas}>
-                <img key={currentPhoto.file} src={currentPhoto.src} alt={currentPhoto.caption}
+                <img key={currentPhoto.file} src={currentPhoto.fullSrc} alt={currentPhoto.alt}
                   className={styles.zoomPhoto} width={currentPhoto.w} height={currentPhoto.h} />
               </div>
             </div>

@@ -4,7 +4,6 @@
   inset: 0;
   z-index: var(--z-media);
   overflow: hidden;
-  transform: scale(0);
   transform-origin: 50% 50%;
 }
 
@@ -116,7 +115,6 @@
   /* left/top/width/height set by JS */
   z-index: var(--z-over);
   pointer-events: none;
-  transform: scale(0);
   transform-origin: 50% 50%;
 }
 

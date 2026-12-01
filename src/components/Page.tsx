@@ -20,9 +20,7 @@ gsap.registerPlugin(ScrollTrigger);
 // Motion constants (also readable from Portal.tsx for tuning)
 const DESKTOP_SCROLL_LENGTH = 1.5;
 const TOUCH_SCROLL_LENGTH = 0.9;
-const REVEAL_START = 0.8;
-const REVEAL_DURATION = 0.9;
-const REVEAL_END = REVEAL_START + REVEAL_DURATION;
+const REVEAL_END = 0.55;
 const READY_SHOW_P = 0.8;
 const READY_HIDE_P = 0.74;
 const NAV_DARK_P = 0.76;
@@ -30,26 +28,19 @@ const HERO_RISE_START = 0.2;
 const HERO_RISE_END = 0.8;
 const HERO_RISE_AMOUNT = 120; // design px
 
-function lockScroll() {
-  document.documentElement.dataset.locked = "true";
-}
-function unlockScroll() {
-  delete document.documentElement.dataset.locked;
-}
-
 export function Page() {
   const [introComplete, setIntroComplete] = useState(false);
   const [navTheme, setNavTheme] = useState<NavTheme>("light");
   const [navActive, setNavActive] = useState<NavActive>("overview");
   const prefersReduced = useRef(
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 
-  // Mutable state shared with Portal every rAF
+  // Schedule one portal paint when the animation state changes.
   const portalState = useRef<PortalState>({ face: 0, flash: 0, p: 0 });
+  const repaintPortal = useRef<(() => void) | null>(null);
 
   // Refs into DOM for animation targets
-  const counterRef = useRef<HTMLSpanElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const heroCopyRef = useRef<HTMLDivElement>(null);
   const readySectionRef = useRef<HTMLElement>(null);
@@ -237,15 +228,13 @@ export function Page() {
   useEffect(() => {
     const previousRestoration = history.scrollRestoration;
     history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
-    lockScroll();
+    const fragment = document.getElementById(window.location.hash.slice(1));
+    if (!fragment) window.scrollTo(0, 0);
 
     const isReduced = prefersReduced.current;
     const ctx = gsap.context(() => {});
 
     const run = () => {
-      const counterTarget = { val: 0 };
-
       // --- Collect DOM targets ---
       const mediaEl = mainRef.current?.querySelector("[data-layer='media']") as HTMLElement | null;
       const overEl = mainRef.current?.querySelector("[data-layer='over']") as HTMLElement | null;
@@ -256,14 +245,12 @@ export function Page() {
       const buttonsEl = mainRef.current?.querySelector("[data-intro='buttons']") as HTMLElement | null;
       const leadEl = mainRef.current?.querySelector("[data-intro='lead']") as HTMLElement | null;
       const navEl = document.querySelector("[data-intro='nav']") as HTMLElement | null;
-      const preloaderEl = mainRef.current?.querySelector("[data-intro='preloader']") as HTMLElement | null;
-      const counterEl = counterRef.current;
       const readyEl = readySectionRef.current;
 
       ctx.add(() => {
-        if (isReduced) {
-          // Reduced motion: everything fades in together at 0.4s
-          if (mediaEl) gsap.set(mediaEl, { scale: 1, opacity: 0 });
+        if (isReduced || fragment) {
+          // Keep direct links usable without waiting for the full intro.
+          if (mediaEl) gsap.set(mediaEl, { scale: 1 });
           if (overEl) gsap.set(overEl, { scale: 1 });
           const targets = [mediaEl, navEl, badgeEl, headlineEl, buttonsEl, leadEl].filter(Boolean);
           gsap.to(targets, {
@@ -273,56 +260,23 @@ export function Page() {
             onComplete: () => setIntroComplete(true),
           });
           portalState.current.face = 1;
+          repaintPortal.current?.();
           setupScrollTrigger(isReduced, heroCopyEl, readyEl);
-          unlockScroll();
           ScrollTrigger.refresh();
+          if (fragment && navLinks.some(({ id }) => id === fragment.id)) navigate(fragment.id as NavActive);
           return;
         }
 
         // --- M1 Intro timeline ---
         const tl = gsap.timeline({ onComplete: () => {
           setIntroComplete(true);
-          unlockScroll();
           ScrollTrigger.refresh();
         }});
 
         // Set initial states
-        if (mediaEl) gsap.set(mediaEl, { scale: 0 });
         if (overEl) gsap.set(overEl, { scale: 0 });
-        if (badgeEl) gsap.set(badgeEl, { opacity: 0 });
-        if (headlineEl) gsap.set(headlineEl, { opacity: 0 });
-        if (wordEls.length) gsap.set(wordEls, { opacity: 0, filter: "blur(12px)", yPercent: 25 });
-        if (buttonsEl) gsap.set(buttonsEl, { opacity: 0 });
-        if (leadEl) gsap.set(leadEl, { opacity: 0 });
-        if (navEl) gsap.set(navEl, { opacity: 0 });
+        if (wordEls.length) gsap.set(wordEls, { yPercent: 12 });
 
-        // Ramp the counter to 100% over the first half second.
-        if (counterEl) {
-          tl.to(counterTarget, {
-            val: 1,
-            duration: 0.5,
-            ease: "power1.out",
-            onUpdate: () => {
-              const v = Math.min(100, Math.round(counterTarget.val * 100));
-              const digits = v < 10 ? `0${v}` : `${v}`;
-              counterEl.textContent = `${digits}%`;
-            },
-          }, 0);
-        }
-
-        // 0.5: counter fade out
-        if (counterEl) {
-          tl.to(counterEl, { opacity: 0, duration: 0.15, ease: "power1.in" }, 0.5);
-        }
-
-        if (mediaEl) tl.set(mediaEl, { scale: 1 }, REVEAL_START);
-        if (preloaderEl) {
-          tl.to(preloaderEl, {
-            autoAlpha: 0,
-            duration: REVEAL_DURATION,
-            ease: "power2.inOut",
-          }, REVEAL_START);
-        }
         if (overEl) tl.set(overEl, { scale: 1 }, REVEAL_END);
 
         // Light the portal once the hero photo is visible.
@@ -330,6 +284,7 @@ export function Page() {
           portalState.current,
           {
             keyframes: { face: [0, 0.8, 0.15, 1, 0.55, 1] },
+            onUpdate: () => repaintPortal.current?.(),
             duration: 0.45,
             ease: "none",
           },
@@ -339,27 +294,19 @@ export function Page() {
           portalState.current,
           {
             keyframes: { flash: [0, 1, 0] },
+            onUpdate: () => repaintPortal.current?.(),
             duration: 0.7,
             ease: "power1.out",
           },
           REVEAL_END
         );
 
-        // Reveal the hero copy after the photo is assembled.
-        if (badgeEl) {
-          gsap.set(badgeEl, { filter: "blur(10px)" });
-          tl.to(
-            badgeEl,
-            { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out", clearProps: "filter" },
-            REVEAL_END + 0.05
-          );
-        }
-
+        // Accent the visible hero copy as the portal lights up.
         if (navEl) {
-          gsap.set(navEl, { filter: "blur(8px)" });
+          gsap.set(navEl, { y: -6 });
           tl.to(
             navEl,
-            { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out", clearProps: "filter" },
+            { y: 0, duration: 0.5, ease: "power2.out", clearProps: "transform" },
             REVEAL_END + 0.08
           );
         }
@@ -369,31 +316,29 @@ export function Page() {
           tl.to(
             wordEls,
             {
-              opacity: 1,
-              filter: "blur(0px)",
               yPercent: 0,
               duration: 0.7,
               ease: "power2.out",
               stagger: 0.09,
-              clearProps: "filter,transform",
+              clearProps: "transform",
             },
             REVEAL_END + 0.12
           );
         }
 
         if (buttonsEl) {
-          gsap.set(buttonsEl, { filter: "blur(10px)" });
+          gsap.set(buttonsEl, { y: 8 });
           tl.to(
             buttonsEl,
-            { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out", clearProps: "filter" },
+            { y: 0, duration: 0.5, ease: "power2.out", clearProps: "transform" },
             REVEAL_END + 0.32
           );
         }
         if (leadEl) {
-          gsap.set(leadEl, { filter: "blur(10px)" });
+          gsap.set(leadEl, { y: 8 });
           tl.to(
             leadEl,
-            { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out", clearProps: "filter" },
+            { y: 0, duration: 0.5, ease: "power2.out", clearProps: "transform" },
             REVEAL_END + 0.48
           );
         }
@@ -433,6 +378,7 @@ export function Page() {
         onUpdate: (self) => {
           const p = self.progress;
           portalState.current.p = reduced ? 0 : p;
+          repaintPortal.current?.();
           const shouldBeDark = p >= (reduced ? 0.6 : NAV_DARK_P);
           setNavTheme(shouldBeDark ? "dark" : "light");
           setNavActive(shouldBeDark ? "highlights" : "overview");
@@ -491,7 +437,6 @@ export function Page() {
       readyShown.current = false;
       portalState.current = { face: 0, flash: 0, p: 0 };
       history.scrollRestoration = previousRestoration;
-      unlockScroll();
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -537,12 +482,12 @@ export function Page() {
       )}
       {/* Pin wrapper */}
       <div>
-        <main id="overview" ref={mainRef} className={styles.main}>
+        <section aria-labelledby="villa-heading" id="overview" ref={mainRef} className={styles.main}>
           {/* Preloader layer (auto z) */}
-          <Preloader counterRef={counterRef} />
+          <Preloader />
 
           {/* Media + Over layers via Portal */}
-          <Portal stateRef={portalState} />
+          <Portal stateRef={portalState} repaintRef={repaintPortal} />
 
           {/* Hero copy layer z-2 */}
           <div data-layer="heroCopy" ref={heroCopyRef} className={styles.heroLayer}>
@@ -558,7 +503,7 @@ export function Page() {
             floatWrapRef={floatWrapRef}
             imgRef={poolImgRef}
           />
-        </main>
+        </section>
       </div>
     </>
   );

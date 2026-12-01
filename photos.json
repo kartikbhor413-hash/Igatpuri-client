@@ -3,18 +3,294 @@
   "type": "5 BHK villa stay",
   "source": "nature trilll 5bhk.pdf (13 pages, one photo per page)",
   "photos": [
-    { "file": "photo-01.jpg", "w": 1207, "h": 1600, "caption": "Entrance courtyard", "chapter": "outdoors", "note": "Hero photo. Green and white villa, palms, paved courtyard. Use object-position 50% 52% on desktop." },
-    { "file": "photo-02.jpg", "w": 1207, "h": 1600, "caption": "Garden path", "chapter": "outdoors" },
-    { "file": "photo-03.jpg", "w": 1207, "h": 1600, "caption": "Living room", "chapter": "spaces" },
-    { "file": "photo-04.jpg", "w": 1200, "h": 1600, "caption": "Dining and kitchen", "chapter": "spaces" },
-    { "file": "photo-05.jpg", "w": 1207, "h": 1600, "caption": "Bedroom with air conditioning", "chapter": "rooms" },
-    { "file": "photo-06.jpg", "w": 1280, "h": 620,  "caption": "Sunset over the water", "chapter": "outdoors", "note": "Landscape and low resolution. Never use full-bleed on desktop; show it as a wide strip or inside a card." },
-    { "file": "photo-07.jpg", "w": 1086, "h": 1448, "caption": "Staircase and dining area", "chapter": "spaces" },
-    { "file": "photo-08.jpg", "w": 960,  "h": 1280, "caption": "Indoor pool", "chapter": "pool", "note": "Floating card on the second screen and the pool chapter." },
-    { "file": "photo-09.jpg", "w": 1200, "h": 1600, "caption": "Table setting", "chapter": "spaces" },
-    { "file": "photo-10.jpg", "w": 1207, "h": 1600, "caption": "Library corner", "chapter": "spaces" },
-    { "file": "photo-11.jpg", "w": 1207, "h": 1600, "caption": "Bunk room with games", "chapter": "rooms" },
-    { "file": "photo-12.jpg", "w": 1207, "h": 1600, "caption": "Bedroom with desk", "chapter": "rooms" },
-    { "file": "photo-13.jpg", "w": 1207, "h": 1600, "caption": "Bedroom with study corner", "chapter": "rooms" }
+    {
+      "file": "photo-01.jpg",
+      "w": 1207,
+      "h": 1600,
+      "caption": "Entrance courtyard",
+      "chapter": "outdoors",
+      "note": "Hero photo. Green and white villa, palms, paved courtyard. Use object-position 50% 52% on desktop.",
+      "variants": [
+        {
+          "file": "photo-01-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-01-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-01-1207.webp",
+          "w": 1207
+        }
+      ],
+      "alt": "Villa entrance courtyard with palm trees and a paved driveway"
+    },
+    {
+      "file": "photo-02.jpg",
+      "w": 1207,
+      "h": 1600,
+      "caption": "Garden path",
+      "chapter": "outdoors",
+      "variants": [
+        {
+          "file": "photo-02-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-02-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-02-1207.webp",
+          "w": 1207
+        }
+      ],
+      "alt": "Garden path through palms and tropical plants"
+    },
+    {
+      "file": "photo-03.jpg",
+      "w": 1207,
+      "h": 1600,
+      "caption": "Living room",
+      "chapter": "spaces",
+      "variants": [
+        {
+          "file": "photo-03-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-03-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-03-1207.webp",
+          "w": 1207
+        }
+      ],
+      "alt": "Bright living room with sofas and a ceiling fan"
+    },
+    {
+      "file": "photo-04.jpg",
+      "w": 1200,
+      "h": 1600,
+      "caption": "Dining and kitchen",
+      "chapter": "spaces",
+      "variants": [
+        {
+          "file": "photo-04-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-04-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-04-1200.webp",
+          "w": 1200
+        }
+      ],
+      "alt": "Dining area and kitchen with garden views"
+    },
+    {
+      "file": "photo-05.jpg",
+      "w": 1207,
+      "h": 1600,
+      "caption": "Bedroom with air conditioning",
+      "chapter": "rooms",
+      "variants": [
+        {
+          "file": "photo-05-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-05-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-05-1207.webp",
+          "w": 1207
+        }
+      ],
+      "alt": "Bedroom with wall-mounted air conditioning and a large window"
+    },
+    {
+      "file": "photo-06.jpg",
+      "w": 1280,
+      "h": 620,
+      "caption": "Sunset over the water",
+      "chapter": "outdoors",
+      "note": "Landscape and low resolution. Never use full-bleed on desktop; show it as a wide strip or inside a card.",
+      "variants": [
+        {
+          "file": "photo-06-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-06-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-06-1280.webp",
+          "w": 1280
+        }
+      ],
+      "alt": "Sunset over the water near Igatpuri"
+    },
+    {
+      "file": "photo-07.jpg",
+      "w": 1207,
+      "h": 1600,
+      "caption": "Staircase and dining area",
+      "chapter": "spaces",
+      "variants": [
+        {
+          "file": "photo-07-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-07-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-07-1207.webp",
+          "w": 1207
+        }
+      ],
+      "alt": "Open staircase beside the dining area"
+    },
+    {
+      "file": "photo-08.jpg",
+      "w": 1086,
+      "h": 1448,
+      "caption": "Indoor pool",
+      "chapter": "pool",
+      "note": "Floating card on the second screen and the pool chapter.",
+      "variants": [
+        {
+          "file": "photo-08-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-08-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-08-1086.webp",
+          "w": 1086
+        }
+      ],
+      "alt": "Indoor pool framed by windows and wall art"
+    },
+    {
+      "file": "photo-09.jpg",
+      "w": 960,
+      "h": 1280,
+      "caption": "Table setting",
+      "chapter": "spaces",
+      "variants": [
+        {
+          "file": "photo-09-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-09-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-09-960.webp",
+          "w": 960
+        }
+      ],
+      "alt": "Dining table set with plates, glasses and green placemats"
+    },
+    {
+      "file": "photo-10.jpg",
+      "w": 1200,
+      "h": 1600,
+      "caption": "Library corner",
+      "chapter": "spaces",
+      "variants": [
+        {
+          "file": "photo-10-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-10-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-10-1200.webp",
+          "w": 1200
+        }
+      ],
+      "alt": "Library corner with bookshelves and a chair"
+    },
+    {
+      "file": "photo-11.jpg",
+      "w": 1207,
+      "h": 1600,
+      "caption": "Bunk room with games",
+      "chapter": "rooms",
+      "variants": [
+        {
+          "file": "photo-11-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-11-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-11-1207.webp",
+          "w": 1207
+        }
+      ],
+      "alt": "Bunk room with a board game set out on the bed"
+    },
+    {
+      "file": "photo-12.jpg",
+      "w": 1207,
+      "h": 1600,
+      "caption": "Bedroom with desk",
+      "chapter": "rooms",
+      "variants": [
+        {
+          "file": "photo-12-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-12-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-12-1207.webp",
+          "w": 1207
+        }
+      ],
+      "alt": "Bedroom with a desk beside the window"
+    },
+    {
+      "file": "photo-13.jpg",
+      "w": 1207,
+      "h": 1600,
+      "caption": "Bedroom with study corner",
+      "chapter": "rooms",
+      "variants": [
+        {
+          "file": "photo-13-480.webp",
+          "w": 480
+        },
+        {
+          "file": "photo-13-768.webp",
+          "w": 768
+        },
+        {
+          "file": "photo-13-1207.webp",
+          "w": 1207
+        }
+      ],
+      "alt": "Bedroom with a study corner, wardrobe and mirror"
+    }
   ]
 }

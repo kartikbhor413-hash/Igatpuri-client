@@ -24,6 +24,13 @@
   padding-inline: var(--container-pad);
 }
 
+.container > p {
+  max-width: 52ch;
+  margin-top: 1rem;
+  color: var(--grey);
+  line-height: 1.6;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -57,5 +64,12 @@
 }
 
 @media (max-width: 699px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .container > p {
+  max-width: 52ch;
+  margin-top: 1rem;
+  color: var(--grey);
+  line-height: 1.6;
+}
+
+.grid { grid-template-columns: minmax(0, 1fr); }
 }

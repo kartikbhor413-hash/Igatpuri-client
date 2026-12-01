@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { BRAND } from "../config";
+import { BRAND, POOL_PHOTO } from "../config";
 import { Words } from "./Words";
 import { useFitWordmark } from "../lib/fitText";
 import styles from "./Ready.module.css";
@@ -48,7 +48,13 @@ export function Ready({ sectionRef, poolImgSrc, onGallery, cardBoxRef, floatWrap
           <img
             ref={imgRef}
             src={poolImgSrc || undefined}
-            alt="Indoor pool"
+            srcSet={POOL_PHOTO.srcSet}
+            sizes="(max-width: 767px) 60vw, 420px"
+            width={POOL_PHOTO.w}
+            height={POOL_PHOTO.h}
+            alt={POOL_PHOTO.alt}
+            loading="lazy"
+            decoding="async"
             className={styles.poolImg}
             draggable={false}
           />

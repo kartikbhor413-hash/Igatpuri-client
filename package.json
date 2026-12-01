@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && node scripts/render-seo.mjs && npm run seo:audit",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:production": "tsc -b && node scripts/render-seo.mjs --production && npm run seo:audit -- --production",
+    "seo:audit": "node scripts/audit-seo.mjs",
+    "seo:sitemap": "node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

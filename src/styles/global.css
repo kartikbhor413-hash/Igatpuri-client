@@ -13,12 +13,6 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-html[data-locked="true"],
-html[data-locked="true"] body {
-  overflow: hidden;
-  height: 100%;
-}
-
 body {
   margin: 0;
   background: var(--ivory);
@@ -103,9 +97,7 @@ img {
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body,
-  a,
-  button {
+  html[data-custom-cursor] :is(body, a, button) {
     cursor: none;
   }
 }

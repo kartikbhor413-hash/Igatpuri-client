@@ -22,13 +22,18 @@ export interface PhotoEntry {
   w: number;
   h: number;
   caption: string;
+  alt: string;
+  srcSet: string;
+  fullSrc: string;
   chapter: string;
   note?: string;
 }
 
 export const PHOTOS: PhotoEntry[] = photosData.photos.map((p) => ({
   ...p,
-  src: `/photos/${p.file}`,
+  src: `/photos/${p.variants[1].file}`,
+  srcSet: p.variants.map(({ file, w }) => `/photos/${file} ${w}w`).join(", "),
+  fullSrc: `/photos/${p.variants.find(({ w }) => w === p.w)?.file ?? p.file}`,
 }));
 
 const byFile = new Map(PHOTOS.map((p) => [p.file, p]));

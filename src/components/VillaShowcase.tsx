@@ -97,14 +97,14 @@ export function BookingPanel() {
   return (
     <section ref={section} className={styles.booking} aria-labelledby="booking-heading">
       <picture>
-        <source media="(width <= 767px)" srcSet="/photos/booking-villa-twilight-mobile.webp" />
-        <img ref={photo} className={styles.bookingPhoto} src="/photos/booking-villa-twilight.webp" alt="" loading="lazy" decoding="async" />
+        <source media="(width <= 767px)" srcSet="/photos/booking-villa-960.webp" />
+        <img ref={photo} className={styles.bookingPhoto} src="/photos/booking-villa-1671.webp" alt="Nature’s Trail Stays villa and garden at twilight" width="1671" height="941" loading="lazy" decoding="async" />
       </picture>
       <div ref={spotlightRef} className={styles.spotlight} aria-hidden="true" />
       <div className={styles.bookingCopy} data-scroll-reveal>
         <h2 id="booking-heading">Make time <em>for each other.</em></h2>
         <p>Bring everyone together for a five-bedroom villa stay in Igatpuri.</p>
-        <a href="/reserve">Reserve<br />your stay <span aria-hidden="true">↗</span></a>
+        <a href="/reserve/">Reserve<br />your stay <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   );

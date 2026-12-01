@@ -24,12 +24,13 @@ const FILL_END = 0.62;
 
 interface PortalProps {
   stateRef: React.RefObject<PortalState>;
+  repaintRef: React.RefObject<(() => void) | null>;
 }
 
 export type PortalHandle = object;
 
 export const Portal = forwardRef<PortalHandle, PortalProps>(function Portal(
-  { stateRef },
+  { stateRef, repaintRef },
   _ref
 ) {
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -61,11 +62,8 @@ export const Portal = forwardRef<PortalHandle, PortalProps>(function Portal(
       H = media.clientHeight;
       isMobile = window.innerWidth < 1024;
       lastP = -1;
+      repaint();
     };
-
-    const ro = new ResizeObserver(measure);
-    ro.observe(media);
-    measure();
 
     const setRect = (el: HTMLElement, cx: number, cy: number, w: number, h: number, k: number, angle: number) => {
       el.style.setProperty("--k", String(k));
@@ -77,7 +75,7 @@ export const Portal = forwardRef<PortalHandle, PortalProps>(function Portal(
     };
 
     const tick = () => {
-      rafId = window.requestAnimationFrame(tick);
+      rafId = 0;
       const { face, flash, p } = stateRef.current!;
       if (p === lastP && face === lastFace && flash === lastFlash) return;
       lastP = p;
@@ -115,12 +113,19 @@ export const Portal = forwardRef<PortalHandle, PortalProps>(function Portal(
       fill.style.opacity = String(fillOp);
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const repaint = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+    repaintRef.current = repaint;
+    const ro = new ResizeObserver(measure);
+    ro.observe(media);
+    measure();
     return () => {
+      repaintRef.current = null;
       window.cancelAnimationFrame(rafId);
       ro.disconnect();
     };
-  }, [stateRef]);
+  }, [stateRef, repaintRef]);
 
   return (
     <>
@@ -128,12 +133,13 @@ export const Portal = forwardRef<PortalHandle, PortalProps>(function Portal(
       <div ref={mediaRef} className={styles.media} data-layer="media">
         <div className={styles.photoWrap}>
           <picture>
-            <source media="(width <= 767px)" srcSet="/photos/hero-villa-twilight-mobile.webp" />
+            <source media="(width <= 767px)" srcSet="/photos/hero-villa-720.webp" />
             <img
               ref={photoRef}
-              src="/photos/hero-villa-twilight.webp"
-              alt=""
-              aria-hidden="true"
+              src="/photos/hero-villa-1093.webp"
+              alt="Nature’s Trail Stays villa exterior at twilight"
+              width="1093"
+              height="1439"
               className={styles.heroPhoto}
               fetchPriority="high"
               decoding="async"

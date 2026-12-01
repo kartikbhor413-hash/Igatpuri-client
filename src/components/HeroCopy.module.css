@@ -19,8 +19,6 @@
   text-shadow: 0 1px 3px rgba(18, 10, 16, 0.95), 0 3px 14px rgba(18, 10, 16, 0.72);
 }
 
-.badge, .headline, .lead, .buttons { opacity: 0; }
-
 .badge img {
   width: min(100%, clamp(215px, 25vw, 320px));
   height: auto;

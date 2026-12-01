@@ -115,7 +115,9 @@ export function RoomCarousel() {
             data-active={index === active}
             aria-hidden={index !== active}
             src={photo.src}
-            alt={photo.caption}
+            srcSet={photo.srcSet}
+            sizes="(max-width: 599px) 80vw, 450px"
+            alt={photo.alt}
             width={photo.w}
             height={photo.h}
             loading="lazy"
@@ -145,7 +147,7 @@ export function RoomCarousel() {
             <button type="button" className={`${viewer.lbPrev} ${viewer.lbBtn}`}
               aria-label="Previous room photo" onClick={() => changeViewed(-1)}>←</button>
             <div className={viewer.lbImgWrap}>
-              <img className={viewer.lbImg} src={photo.src} alt={photo.caption} />
+              <img className={viewer.lbImg} src={photo.fullSrc} alt={photo.alt} />
               <p className={viewer.lbCaption} aria-live="polite">
                 {photo.caption} <span>{(viewing ?? 0) + 1} / {ROOM_PHOTOS.length}</span>
               </p>

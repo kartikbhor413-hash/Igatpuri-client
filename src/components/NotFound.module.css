@@ -7,7 +7,7 @@
   gap: 16px;
   padding: 32px 20px;
   background: linear-gradient(#162219bf, #142016f5),
-    url("/photos/hero-villa-twilight-mobile.webp") center / cover;
+    url("/photos/hero-villa-720.webp") center / cover;
   color: #fff9ec;
   text-align: center;
 }
@@ -15,7 +15,7 @@
 @media (min-width: 768px) {
   .page {
     background-image: linear-gradient(#162219bf, #142016f5),
-      url("/photos/hero-villa-twilight.webp");
+      url("/photos/hero-villa-1093.webp");
   }
 }
 
