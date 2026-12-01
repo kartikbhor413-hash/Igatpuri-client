@@ -88,7 +88,7 @@
     top: calc(52px + env(safe-area-inset-top, 0px));
     left: var(--container-pad);
     right: var(--container-pad);
-    max-width: 440px;
+    max-width: 540px;
     margin-inline: auto;
     transform: none;
     justify-content: space-evenly;
@@ -103,8 +103,8 @@
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding-inline: clamp(2px, 1vw, 8px);
-    font-size: clamp(0.8125rem, 3.6vw, 1rem);
+    padding-inline: clamp(2px, 0.75vw, 8px);
+    font-size: clamp(0.75rem, 3.2vw, 1rem);
     font-weight: 500;
   }
 

@@ -1,5 +1,5 @@
 import { type MouseEvent } from "react";
-import { BRAND, LOGO_SRC, navLinks, type NavActive } from "../config";
+import { BRAND, IGATPURI_MAP_URL, LOGO_SRC, navLinks, type NavActive } from "../config";
 import styles from "./Nav.module.css";
 
 export type NavTheme = "light" | "dark";
@@ -31,6 +31,8 @@ export function Nav({ theme, active, onNavigate }: NavProps) {
             {label}
           </a>
         ))}
+        <a href={IGATPURI_MAP_URL} className={styles.link}>Location</a>
+        <a href="/reserve/" className={styles.link}>Book</a>
       </div>
 
     </nav>

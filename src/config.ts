@@ -2,6 +2,9 @@ import photosData from "../photos.json";
 
 export const BRAND = "Nature’s Trail Stays";
 export const VILLA_PHONE = "+91 95797 00212";
+export const VILLA_EMAIL = "naturestrail.igatpuri@gmail.com";
+export const VILLA_INSTAGRAM_URL = "https://www.instagram.com/naturestrailvilla_0074?gwpx=ZDNlZDc0MzIxNw==";
+export const IGATPURI_MAP_URL = "https://www.google.com/maps/search/?api=1&query=Igatpuri%2C+Maharashtra";
 const villaPhoneDigits = VILLA_PHONE.replace(/\D/g, "");
 export const VILLA_TEL = `tel:+${villaPhoneDigits}`;
 export const VILLA_ENQUIRY_MESSAGE = `Hello, I'd like to enquire about a stay at ${BRAND}. I’m contacting you from the Nature’s Trail Stays website.`;
@@ -58,8 +61,8 @@ export const SPACE_PHOTOS: Array<{ photo: PhotoEntry; span: number }> = [
 export const navLinks = [
   { id: "overview", label: "Overview", primary: true },
   { id: "highlights", label: "Highlights", primary: true },
-  { id: "pool", label: "Pool", primary: true },
-  { id: "rooms", label: "Rooms", primary: true },
+  { id: "pool", label: "Pool", primary: false },
+  { id: "rooms", label: "Rooms", primary: false },
   { id: "spaces", label: "Shared spaces", primary: false },
   { id: "gallery", label: "Gallery", primary: true },
 ] as const;

@@ -1,7 +1,6 @@
 .heroCopy {
   --hero-violet: #da8df8;
   --hero-shadow: rgba(18, 9, 21, 0.9);
-  --hero-violet-button: linear-gradient(180deg, #a93ed5 0%, #8c22bb 65%, #76149f 100%);
   --hero-ivory: #fff7ee;
   position: absolute;
   inset: 0;
@@ -64,44 +63,49 @@
 
 .buttons {
   margin-top: clamp(16px, 3svh, 30px);
+}
+
+.actions {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
-.primary, .secondary {
+.action, .scrollDown {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  padding: 10px clamp(10px, 3vw, 24px);
-  min-height: 46px;
-  border: 1px solid transparent;
-  border-radius: 4px;
+  min-height: 44px;
   pointer-events: auto;
-  font-size: clamp(0.69rem, 2.65vw, 0.82rem);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  box-shadow: 0 4px 14px rgba(18, 10, 16, 0.42);
-  transition: box-shadow var(--hover-duration);
+  color: var(--white);
+  text-shadow: inherit;
 }
 
-.primary {
-  background: var(--hero-violet-button);
-  border-color: rgba(249, 201, 255, 0.36);
-  color: var(--white);
-  text-shadow: 0 1px 2px rgba(54, 12, 73, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 233, 255, 0.32), 0 5px 16px rgba(46, 8, 65, 0.58);
+.action {
+  min-width: 8rem;
+  padding: 8px clamp(12px, 3vw, 24px);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-pill);
+  background: rgba(26, 20, 34, 0.66);
+  backdrop-filter: blur(5px);
+  font-size: clamp(0.875rem, 3.2vw, 1rem);
+  font-weight: 500;
+  letter-spacing: var(--nav-tracking);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 3px 12px rgba(18, 10, 16, 0.22);
+  transition: background-color var(--hover-duration);
 }
-.secondary {
-  color: var(--hero-ivory);
-  border-color: rgba(255, 247, 238, 0.7);
-  background: rgba(26, 19, 21, 0.7);
-  box-shadow: inset 0 1px 0 rgba(255, 247, 238, 0.14), 0 4px 14px rgba(18, 10, 16, 0.42);
+
+.action:hover { background-color: rgba(26, 20, 34, 0.86); }
+
+.scrollDown {
+  gap: 6px;
+  margin-top: 2px;
+  padding-inline: 10px;
+  font-size: 0.875rem;
 }
-.primary:hover, .secondary:hover { box-shadow: 0 0 0 2px var(--hero-violet), 0 5px 16px rgba(18, 10, 16, 0.48); }
-.primary:focus-visible, .secondary:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.scrollDown:hover { text-decoration: underline; }
+.action:focus-visible, .scrollDown:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 
 @media (max-width: 1023px) {
   .heroCopy {
@@ -112,7 +116,6 @@
   .badge p { font-size: clamp(0.8125rem, 3.5vw, 1rem); }
   .headline { font-size: clamp(2.65rem, 10.8vw, 4.75rem); }
   .lead { font-size: clamp(1.2rem, 4.8vw, 1.45rem); }
-  .primary, .secondary { font-size: clamp(0.8125rem, 3.5vw, 0.9375rem); }
 }
 
 @media (max-height: 480px) {

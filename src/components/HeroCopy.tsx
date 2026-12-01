@@ -2,7 +2,7 @@ import { LOGO_SRC } from "../config";
 import { Words } from "./Words";
 import styles from "./HeroCopy.module.css";
 
-export function HeroCopy({ onGallery }: { onGallery: () => void }) {
+export function HeroCopy({ onGallery, onScrollDown }: { onGallery: () => void; onScrollDown: () => void }) {
   return (
     <div className={styles.heroCopy} data-layer="heroCopy">
       <div className={styles.content}>
@@ -18,8 +18,13 @@ export function HeroCopy({ onGallery }: { onGallery: () => void }) {
           Slow down with family and friends in a five-bedroom villa with an indoor pool, bright rooms, and a green garden.
         </p>
         <div className={styles.buttons} data-intro="buttons">
-          <a className={styles.primary} href="/reserve">Reserve Your Stay</a>
-          <button type="button" className={styles.secondary} onClick={onGallery}>View Gallery</button>
+          <div className={styles.actions}>
+            <a className={styles.action} href="/reserve/">Book Now</a>
+            <button type="button" className={styles.action} onClick={onGallery}>View Gallery</button>
+          </div>
+          <button type="button" className={styles.scrollDown} onClick={onScrollDown}>
+            Scroll down <span aria-hidden="true">↓</span>
+          </button>
         </div>
       </div>
     </div>

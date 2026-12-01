@@ -546,7 +546,7 @@ export function Page() {
 
           {/* Hero copy layer z-2 */}
           <div data-layer="heroCopy" ref={heroCopyRef} className={styles.heroLayer}>
-            <HeroCopy onGallery={handleGallery} />
+            <HeroCopy onGallery={handleGallery} onScrollDown={() => navigate("highlights")} />
           </div>
 
           {/* Ready layer z-4 */}

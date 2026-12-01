@@ -1,4 +1,4 @@
-import { BRAND, getPhoto, LOGO_SRC, VILLA_PHONE, VILLA_TEL, villaWhatsAppUrl } from "../config";
+import { BRAND, getPhoto, IGATPURI_MAP_URL, LOGO_SRC, VILLA_EMAIL, VILLA_INSTAGRAM_URL, VILLA_PHONE, VILLA_TEL, villaWhatsAppUrl } from "../config";
 import styles from "./Footer.module.css";
 
 const footerPhotos = [
@@ -21,7 +21,7 @@ export function Footer() {
         <div className={styles.columns}>
           <div data-scroll-reveal>
             <img className={styles.brand} src={LOGO_SRC} alt={BRAND} width="700" height="300" loading="lazy" decoding="async" />
-            <a className={styles.locationLink} href="#footer-contact">Find us in Igatpuri</a>
+            <a className={styles.locationLink} href={IGATPURI_MAP_URL}>View Igatpuri on Google Maps</a>
           </div>
           <nav aria-label="Footer navigation" data-scroll-reveal>
             <h2>Links</h2>
@@ -38,9 +38,10 @@ export function Footer() {
             <ul className={styles.links}>
               <li>Igatpuri, Nashik, Maharashtra</li>
               <li><a href={VILLA_TEL}>{VILLA_PHONE}</a></li>
+              <li><a href={`mailto:${VILLA_EMAIL}`}>{VILLA_EMAIL}</a></li>
               <li><a href={villaWhatsAppUrl()}>Enquire on WhatsApp</a></li>
               <li><a href="/reserve">Reserve your stay</a></li>
-              <li><a href="https://www.google.com/maps/search/?api=1&query=Igatpuri%2C+Maharashtra">View Igatpuri on Google Maps</a></li>
+              <li><a href={IGATPURI_MAP_URL}>View Igatpuri on Google Maps</a></li>
             </ul>
           </div>
           <div>
@@ -50,6 +51,7 @@ export function Footer() {
                 <img key={photo.file} src={photo.src} alt="" width={photo.w} height={photo.h} loading="lazy" decoding="async" data-scroll-reveal="photo" />
               ))}
             </a>
+            <a className={styles.instagramLink} href={VILLA_INSTAGRAM_URL}>Follow us on Instagram</a>
           </div>
         </div>
         <p className={styles.wordmark} data-scroll-reveal="heading" aria-hidden="true">Nature&rsquo;s Trail</p>
