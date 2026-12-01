@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+[data-word] {
+  display: inline-block;
+}
+
 html {
   background: var(--ivory);
   color: var(--ink);

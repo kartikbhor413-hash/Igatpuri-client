@@ -21,7 +21,7 @@ export function Footer({ year = currentYear }: { year?: string }) {
         <div className={styles.columns}>
           <div data-scroll-reveal>
             <img className={styles.brand} src={LOGO_SRC} alt={BRAND} width="700" height="300" loading="lazy" decoding="async" />
-            <a className={styles.locationLink} href={IGATPURI_MAP_URL}>View Igatpuri on Google Maps</a>
+            <a className={styles.locationLink} href={IGATPURI_MAP_URL}>View the villa on Google Maps</a>
           </div>
           <nav aria-label="Footer navigation" data-scroll-reveal>
             <h2>Links</h2>
@@ -41,7 +41,7 @@ export function Footer({ year = currentYear }: { year?: string }) {
               <li><a href={`mailto:${VILLA_EMAIL}`}>{VILLA_EMAIL}</a></li>
               <li><a href={villaWhatsAppUrl()}>Enquire on WhatsApp</a></li>
               <li><a href="/reserve/">Reserve your stay</a></li>
-              <li><a href={IGATPURI_MAP_URL}>View Igatpuri on Google Maps</a></li>
+              <li><a href={IGATPURI_MAP_URL}>View the villa on Google Maps</a></li>
             </ul>
           </div>
           <div>

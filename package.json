@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && node scripts/render-seo.mjs && npm run seo:audit",
+    "build": "npm run build:production",
+    "build:preview": "tsc -b && node scripts/render-seo.mjs --preview && npm run seo:audit -- --preview",
     "lint": "oxlint",
     "preview": "vite preview",
-    "build:production": "tsc -b && node scripts/render-seo.mjs --production && npm run seo:audit -- --production",
+    "build:production": "tsc -b && node scripts/render-seo.mjs --production && npm run seo:audit",
     "seo:audit": "node scripts/audit-seo.mjs",
     "seo:sitemap": "node scripts/generate-sitemap.mjs"
   },

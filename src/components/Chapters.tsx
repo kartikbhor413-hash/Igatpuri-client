@@ -10,7 +10,7 @@ import styles from "./Chapters.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function RevealBlock({ children, className, style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+function RevealBlock({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ function RevealBlock({ children, className, style }: { children: React.ReactNode
   }, []);
 
   return (
-    <div ref={ref} className={className} style={style}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );
@@ -126,8 +126,7 @@ export function Chapters() {
             {SPACE_PHOTOS.map(({ photo, span }) => (
               <RevealBlock
                 key={photo.file}
-                className={styles.spaceItem}
-                style={{ "--col-span": span } as React.CSSProperties}
+                className={`${styles.spaceItem} ${styles[`span${span}`] ?? ""}`}
               >
                 <img
                   data-scroll-reveal="photo"

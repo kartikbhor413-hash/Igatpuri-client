@@ -17,7 +17,6 @@ export function Words({ text }: WordsProps) {
           <span
             key={i}
             data-word=""
-            style={{ display: "inline-block" }}
           >
             {part}
           </span>

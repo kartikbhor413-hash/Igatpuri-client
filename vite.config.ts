@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   build: {
+    sourcemap: false,
     manifest: true,
     rolldownOptions: {
       input: ['index.html', 'reserve/index.html', '404.html'],

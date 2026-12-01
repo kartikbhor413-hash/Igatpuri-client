@@ -2,7 +2,7 @@ export const pages = [
   {
     path: "/", file: "index.html", component: "Home",
     title: "5 BHK Villa in Igatpuri with Indoor Pool | Nature’s Trail Stays",
-    description: "Stay at Nature’s Trail Stays, a five-bedroom villa with an indoor pool and garden in Igatpuri, Nashik district. Explore the rooms and enquire about your stay.",
+    description: "Plan a weekend stay at Nature’s Trail Stays, a 5 BHK villa in Igatpuri, Maharashtra, with an indoor pool and garden. Explore the villa and enquire direct.",
   },
   {
     path: "/reserve/", file: "reserve/index.html", component: "Reserve",
